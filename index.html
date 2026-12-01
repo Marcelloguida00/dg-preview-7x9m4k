@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Dott. Donatino Gravina | Biologo Nutrizionista a Napoli</title>
+  <meta name="description" content="Percorsi nutrizionali a Napoli con il Dott. Donatino Gravina: sindrome metabolica, colesterolo, controllo del peso, patologie infiammatorie e nutrizione sportiva. Prenota la visita online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 3D Stethoscope Intro Overlay -->
+  <div class="intro-3d" id="intro3d" role="region" aria-label="Animazione introduttiva">
+    <canvas id="stethoscopeCanvas" aria-hidden="true"></canvas>
+    <div class="intro-3d__caption">
+      <strong>Dott. Donatino Gravina</strong>
+      <span>Biologo Nutrizionista · Napoli</span>
+    </div>
+    <button type="button" class="intro-3d__skip" id="skipIntroBtn">Salta</button>
+  </div>
+
+  <!-- Replay button for demo convenience -->
+  <button type="button" class="replay-intro-btn" id="replayIntroBtn" aria-label="Riproduci intro 3D">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    Intro 3D
+  </button>
+
+  <!-- Custom Interactive Cursor (Desktop) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <div class="custom-cursor__ring" id="cursorRing">
+      <span class="custom-cursor__label" id="cursorLabel"></span>
+    </div>
+    <div class="custom-cursor__dot" id="cursorDot"></div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Dott. Donatino Gravina Home">
+        <img class="brand__avatar" src="assets/img/avatar.webp" alt="Dott. Donatino Gravina">
+        <span class="brand__text">
+          <span class="brand__name">Dott. Donatino Gravina</span>
+          <span class="brand__role">Biologo Nutrizionista · Napoli</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="#percorsi">Percorsi</a></li>
+          <li><a href="#chisono">Chi Sono</a></li>
+          <li><a href="#metodo">Il Metodo</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contatti">Contatti</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn--primary btn--sm" href="#prenota">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Prenota Visita
+        </a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Apri menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul>
+      <li><a href="#percorsi">Percorsi Nutrizionali</a></li>
+      <li><a href="#chisono">Chi Sono</a></li>
+      <li><a href="#metodo">Il Metodo</a></li>
+      <li><a href="#faq">Domande Frequenti</a></li>
+      <li><a href="#blog">Blog e Ricette</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <a class="btn btn--primary" style="width:100%" href="#prenota">Prenota Visita Online</a>
+  </div>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow" data-reveal>
+            <span class="eyebrow__dot"></span>
+            Ordine dei Biologi di Napoli · N° AA_101973
+          </span>
+
+          <h1 class="hero__title" data-reveal style="--delay:80ms">
+            Nutrizione clinica su misura.<br>
+            <em>Basata sulle evidenze</em>, non sulle mode.
+          </h1>
+
+          <p class="hero__copy" data-reveal style="--delay:150ms">
+            Nel mio studio di Napoli costruisco piani alimentari a partire dai tuoi esami ematochimici, dalle abitudini quotidiane e dai dati strumentali di BIA e Handgrip test. Niente schemi prestampati, niente diete impossibili da reggere.
+          </p>
+
+          <div class="hero__cta" data-reveal style="--delay:220ms">
+            <a class="btn btn--miodottore" href="#prenota">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+              Prenota la visita online
+            </a>
+            <a class="btn btn--ghost" href="#metodo">
+              Come funziona il metodo
+            </a>
+          </div>
+
+          <div class="hero__meta" data-reveal style="--delay:290ms">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              Analisi BIA e Handgrip test
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              Monitoraggio con metodo MRS
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Via G. Sagrera 9, Napoli
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal="scale" style="--delay:140ms">
+          <div class="hero-frame" id="heroParallax">
+            <img src="assets/img/hero-doctor.webp" alt="Dott. Donatino Gravina nel suo studio di nutrizione a Napoli">
+          </div>
+
+          <div class="hero-float hero-float--top">
+            <div class="hero-float__icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <strong>Approccio clinico</strong>
+              <span>Basato su referti e letteratura</span>
+            </div>
+          </div>
+
+          <div class="hero-float hero-float--bottom">
+            <div class="hero-float__icon hero-float__icon--md">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div>
+              <strong>Prenotazione immediata</strong>
+              <span>Agenda attiva su MioDottore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Strip -->
+    <section class="stats-strip" aria-label="Dati principali dello studio">
+      <div class="container stats-grid">
+        <div class="stat-item" data-reveal>
+          <div class="stat-item__value"><span data-counter="100" data-suffix="%">100%</span></div>
+          <div class="stat-item__label">Piani basati su evidenze scientifiche</div>
+        </div>
+        <div class="stat-item" data-reveal style="--delay:80ms">
+          <div class="stat-item__value">BIA</div>
+          <div class="stat-item__label">Bioimpedenziometria e Handgrip test</div>
+        </div>
+        <div class="stat-item" data-reveal style="--delay:160ms">
+          <div class="stat-item__value"><span data-counter="5">5</span></div>
+          <div class="stat-item__label">Fasi cliniche dall'ascolto ai controlli</div>
+        </div>
+        <div class="stat-item" data-reveal style="--delay:240ms">
+          <div class="stat-item__value">1:1</div>
+          <div class="stat-item__label">Rapporto diretto con il nutrizionista</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Percorsi Nutrizionali -->
+    <section class="section" id="percorsi">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Percorsi Nutrizionali</span>
+          <h2 class="section-title">Piani alimentari calibrati sul quadro clinico</h2>
+          <p class="section-lead">
+            Ogni percorso parte dall'anamnesi e dagli esami ematochimici. L'obiettivo non è imporre rinunce impossibili, ma rendere l'alimentazione uno strumento concreto di prevenzione e gestione nel tempo.
+          </p>
+        </div>
+
+        <div class="percorsi-grid">
+          <!-- 01 Featured -->
+          <article class="percorso-card percorso-card--featured" data-reveal>
+            <div class="percorso-card__body">
+              <div>
+                <div class="percorso-card__top">
+                  <span class="percorso-tag">Percorso Specialistico</span>
+                  <span class="percorso-num">01</span>
+                </div>
+                <h3>Nutrizione di supporto nelle patologie infiammatorie croniche</h3>
+                <p>
+                  Psoriasi e idrosadenite suppurativa si accompagnano spesso a sovrappeso, obesità e alterazioni del metabolismo. Un'alimentazione antinfiammatoria ragionata e il controllo graduale del peso aiutano a contenere lo stato infiammatorio sistemico.
+                </p>
+                <p class="percorso-card__note">
+                  Il lavoro nutrizionale affianca sempre — senza mai sostituirla — la terapia prescritta dal medico specialista.
+                </p>
+              </div>
+              <a class="percorso-link" href="#prenota" data-select-service="prima-visita">
+                Prenota una consulenza
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div class="percorso-card__media">
+              <img src="assets/img/percorso-infiammazione.jpg" alt="Nutrizione di supporto nelle patologie infiammatorie croniche" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 02 -->
+          <article class="percorso-card percorso-card--half" data-reveal>
+            <div class="percorso-card__media">
+              <img src="assets/img/percorso-metabolica.jpg" alt="Sindrome Metabolica" loading="lazy">
+            </div>
+            <div class="percorso-card__body">
+              <div>
+                <div class="percorso-card__top">
+                  <span class="percorso-tag">Salute Metabolica</span>
+                  <span class="percorso-num">02</span>
+                </div>
+                <h3>Sindrome Metabolica</h3>
+                <p>
+                  Intervento mirato su glicemia, pressione arteriosa e circonferenza addominale con scelte alimentari sostenibili e verificabili ai controlli ematochimici.
+                </p>
+              </div>
+              <a class="percorso-link" href="#prenota" data-select-service="prima-visita">
+                Richiedi appuntamento
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 03 -->
+          <article class="percorso-card percorso-card--half" data-reveal style="--delay:90ms">
+            <div class="percorso-card__media">
+              <img src="assets/img/percorso-colesterolo.jpg" alt="Colesterolo e Ipertrigliceridemia" loading="lazy">
+            </div>
+            <div class="percorso-card__body">
+              <div>
+                <div class="percorso-card__top">
+                  <span class="percorso-tag">Profilo Lipidico</span>
+                  <span class="percorso-num">03</span>
+                </div>
+                <h3>Colesterolo e Ipertrigliceridemia</h3>
+                <p>
+                  Strategie nutrizionali orientate a riequilibrare LDL, HDL e trigliceridi, riducendo i fattori di rischio cardiovascolare senza tabelle punitive.
+                </p>
+              </div>
+              <a class="percorso-link" href="#prenota" data-select-service="prima-visita">
+                Richiedi appuntamento
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 04 -->
+          <article class="percorso-card percorso-card--half" data-reveal>
+            <div class="percorso-card__media">
+              <img src="assets/img/percorso-peso.jpg" alt="Obesità e Sovrappeso" loading="lazy">
+            </div>
+            <div class="percorso-card__body">
+              <div>
+                <div class="percorso-card__top">
+                  <span class="percorso-tag">Controllo del Peso</span>
+                  <span class="percorso-num">04</span>
+                </div>
+                <h3>Obesità e Sovrappeso</h3>
+                <p>
+                  Dimagrimento progressivo incentrato sulla composizione corporea, non sul solo numero della bilancia. Con il metodo MRS il paziente segue i propri progressi in modo attivo e consapevole.
+                </p>
+              </div>
+              <a class="percorso-link" href="#prenota" data-select-service="prima-visita">
+                Richiedi appuntamento
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- 05 -->
+          <article class="percorso-card percorso-card--half" data-reveal style="--delay:90ms">
+            <div class="percorso-card__media">
+              <img src="assets/img/percorso-sport.jpg" alt="Nutrizione Sportiva" loading="lazy">
+            </div>
+            <div class="percorso-card__body">
+              <div>
+                <div class="percorso-card__top">
+                  <span class="percorso-tag">Sport e Recupero</span>
+                  <span class="percorso-num">05</span>
+                </div>
+                <h3>Nutrizione Sportiva</h3>
+                <p>
+                  Piani calibrati su carichi di allenamento, tempistiche dei pasti e recupero muscolare. Utile tanto a chi pratica sport amatoriale con costanza quanto agli atleti agonisti.
+                </p>
+              </div>
+              <a class="percorso-link" href="#prenota" data-select-service="sportiva">
+                Prenota consulenza sportiva
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chi Sono & Credenziali -->
+    <section class="section section--sage" id="chisono">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-photo" data-reveal="left">
+            <div class="about-photo__frame">
+              <img src="assets/img/about-doctor.webp" alt="Dott. Donatino Gravina — Biologo Nutrizionista" loading="lazy">
+            </div>
+            <div class="about-badge">
+              <span>Ordine Nazionale dei Biologi · Napoli</span>
+              <strong>N° AA_101973</strong>
+            </div>
+          </div>
+
+          <div class="about-body" data-reveal="right">
+            <span class="eyebrow">Chi Sono</span>
+            <h2 class="section-title">La persona prima della dieta</h2>
+
+            <p>
+              Mi chiamo Donatino Gravina, sono laureato in Scienze Biologiche all'Università Federico II e iscritto all'Ordine Nazionale dei Biologi di Napoli. Nel mio studio affianco l'aggiornamento clinico continuo al confronto con medici specialisti.
+            </p>
+            <p>
+              In nutrizione le scorciatoie durano poche settimane. Un piano alimentare regge davvero solo quando rispetta la fisiologia di chi lo segue, i suoi orari lavorativi e il piacere di stare a tavola.
+            </p>
+            <p>
+              Durante la visita dedico il tempo necessario all'ascolto. Leggiamo insieme gli esami, valutiamo la composizione corporea e costruiamo un percorso che puoi portare avanti davvero.
+            </p>
+
+            <blockquote class="about-quote">
+              «Non accompagno le persone semplicemente a perdere peso. Le aiuto a costruire abitudini alimentari che reggano nella vita di tutti i giorni.»
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="credentials-wrap" data-reveal>
+          <div class="credentials-label">Formazione accreditata e aggiornamento continuo</div>
+          <div class="marquee" aria-label="Enti di formazione e certificazioni">
+            <div class="marquee__track">
+              <!-- Set 1 -->
+              <div class="cred-pill"><img src="assets/img/cred-federico2.svg" alt="Università Federico II"><div><strong>Università Federico II</strong><span>Laurea in Scienze Biologiche</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-ordine.png" alt="Ordine dei Biologi"><div><strong>Ordine dei Biologi</strong><span>Iscrizione Albo N° AA_101973</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-salernitana.png" alt="Scuola di Nutrizione Salernitana"><div><strong>Scuola Salernitana</strong><span>Inflammaging & Referto Ematochimico</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-cheto.png" alt="Dieta Chetogenica Clinica"><div><strong>Corso Specialistico</strong><span>Dieta Chetogenica Clinica</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-zoe.png" alt="Associazione ZOE"><div><strong>Associazione ZOE</strong><span>Referto Lab Experience</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-sifa.png" alt="Scuola SIFA"><div><strong>Scuola SIFA</strong><span>Professione Nutrizionista</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-eubea.png" alt="Eubea Scientific"><div><strong>Eubea Scientific</strong><span>Nutrizione Clinica & Sport</span></div></div>
+              <div class="cred-pill"><img src="assets/img/cred-adi.png" alt="ADI Campania"><div><strong>ADI Campania</strong><span>Aggiornamento Regionale</span></div></div>
+              <!-- Set 2 (duplicate for seamless loop) -->
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-federico2.svg" alt=""><div><strong>Università Federico II</strong><span>Laurea in Scienze Biologiche</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-ordine.png" alt=""><div><strong>Ordine dei Biologi</strong><span>Iscrizione Albo N° AA_101973</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-salernitana.png" alt=""><div><strong>Scuola Salernitana</strong><span>Inflammaging & Referto Ematochimico</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-cheto.png" alt=""><div><strong>Corso Specialistico</strong><span>Dieta Chetogenica Clinica</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-zoe.png" alt=""><div><strong>Associazione ZOE</strong><span>Referto Lab Experience</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-sifa.png" alt=""><div><strong>Scuola SIFA</strong><span>Professione Nutrizionista</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-eubea.png" alt=""><div><strong>Eubea Scientific</strong><span>Nutrizione Clinica & Sport</span></div></div>
+              <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-adi.png" alt=""><div><strong>ADI Campania</strong><span>Aggiornamento Regionale</span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Il Mio Metodo -->
+    <section class="section section--tinted" id="metodo">
+      <div class="container method-layout">
+        <div class="method-sticky" data-reveal>
+          <span class="eyebrow">Il Mio Metodo</span>
+          <h2 class="section-title">Cinque fasi, un percorso chiaro fin dal primo giorno</h2>
+          <p class="section-lead">
+            Dalla raccolta della storia clinica fino ai controlli di mantenimento: sai sempre che cosa stiamo misurando e perché interveniamo su determinati alimenti o abitudini.
+          </p>
+          <div style="margin-top:1.75rem">
+            <a class="btn btn--primary" href="#prenota">Prenota la prima visita</a>
+          </div>
+        </div>
+
+        <div class="timeline" id="methodTimeline">
+          <div class="timeline__rail" aria-hidden="true">
+            <div class="timeline__fill" id="timelineFill"></div>
+          </div>
+
+          <article class="timeline-step" data-reveal>
+            <span class="timeline-step__marker">01</span>
+            <h3>Ascolto e anamnesi</h3>
+            <p>Analizziamo storia clinica, terapie in corso, abitudini giornaliere, turni di lavoro e preferenze alimentari. Senza conoscere la tua routine nessun piano può funzionare.</p>
+          </article>
+
+          <article class="timeline-step" data-reveal>
+            <span class="timeline-step__marker">02</span>
+            <h3>Valutazione strumentale</h3>
+            <p>Misure antropometriche, analisi della composizione corporea con bioimpedenziometria (BIA) e Handgrip test per stimare la forza muscolare e prevenire la sarcopenia.</p>
+          </article>
+
+          <article class="timeline-step" data-reveal>
+            <span class="timeline-step__marker">03</span>
+            <h3>Piano nutrizionale su misura</h3>
+            <p>Elaboro il piano alimentare sulle tue caratteristiche cliniche e pratiche, con alternative chiare per gestire pranzi fuori casa, viaggi e vita familiare.</p>
+          </article>
+
+          <article class="timeline-step" data-reveal>
+            <span class="timeline-step__marker">04</span>
+            <h3>Educazione alimentare</h3>
+            <p>Impari a leggere le etichette e a comporre i pasti in autonomia, così da mantenere i risultati anche quando il percorso in studio sarà concluso.</p>
+          </article>
+
+          <article class="timeline-step" data-reveal>
+            <span class="timeline-step__marker">05</span>
+            <h3>Controlli e monitoraggio</h3>
+            <p>Verifichiamo i progressi con controlli cadenzati e strumenti di monitoraggio dedicati, adattando il piano man mano che cambiano i parametri corporei.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW: Prenotazione Visita (MioDottore + Demo Agenda Proprietario) -->
+    <section class="section booking-section" id="prenota">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <span class="eyebrow">Prenotazione Online</span>
+          <h2 class="section-title">Prenota la tua visita a Napoli</h2>
+          <p class="section-lead">
+            Scegli comodamente data e orario disponibili. Se preferisci chiarire un dubbio prima di fissare l'appuntamento, puoi sempre scrivermi su WhatsApp.
+          </p>
+        </div>
+
+        <div style="text-align:center" data-reveal>
+          <div class="booking-tabs" role="tablist" aria-label="Modalità di prenotazione">
+            <button class="booking-tab is-active" type="button" role="tab" aria-selected="true" data-tab="miodottore">
+              MioDottore
+              <span class="booking-tab__pill">Consigliata</span>
+            </button>
+            <button class="booking-tab" type="button" role="tab" aria-selected="false" data-tab="agenda-studio">
+              Agenda Diretta Studio
+              <span class="booking-tab__pill">Anteprima Opz. 2</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: MioDottore (Opzione 1) -->
+        <div class="booking-panel is-active" id="panel-miodottore" role="tabpanel">
+          <div class="md-grid">
+            <div>
+              <div class="md-profile">
+                <img src="assets/img/avatar.webp" alt="Dott. Donatino Gravina">
+                <div>
+                  <h3>Dott. Donatino Gravina</h3>
+                  <p>Biologo Nutrizionista · Via Guglielmo Sagrera, 9 — Napoli</p>
+                </div>
+              </div>
+              <p style="color:var(--ink-500); margin:0;">
+                La prenotazione tramite il profilo ufficiale su <strong>MioDottore</strong> consente di vedere le disponibilità aggiornate in tempo reale, ricevere i promemoria SMS/email automatici e gestire eventuali spostamenti in autonomia.
+              </p>
+
+              <ul class="md-benefits">
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Disponibilità aggiornate in tempo reale, 24 ore su 24
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Conferma immediata e promemoria automatico prima della visita
+                </li>
+                <li>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+                  Profilo sanitario verificato e tutelato lato privacy GDPR
+                </li>
+              </ul>
+
+              <div class="md-actions">
+                <a class="btn btn--miodottore" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">
+                  Apri agenda su MioDottore
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
+                <a class="btn btn--whatsapp" href="https://wa.me/393357204529?text=Buongiorno%20Dott.%20Gravina%2C%20vorrei%20informazioni%20per%20prenotare%20una%20visita." target="_blank" rel="noopener noreferrer">
+                  Scrivi su WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="md-widget-card">
+              <div class="md-widget-card__head">
+                <span class="md-brand-badge">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  MioDottore · Prenotazione Rapida
+                </span>
+                <span style="font-size:0.78rem; color:var(--ink-400);">Studio Napoli</span>
+              </div>
+
+              <div class="md-services">
+                <div class="md-service-row">
+                  <div>
+                    <strong>Prima visita nutrizionale</strong><br>
+                    <span>Anamnesi, BIA, Handgrip test e piano</span>
+                  </div>
+                  <span>~60 min</span>
+                </div>
+                <div class="md-service-row">
+                  <div>
+                    <strong>Visita di controllo</strong><br>
+                    <span>Verifica composizione corporea e aggiornamento</span>
+                  </div>
+                  <span>~30 min</span>
+                </div>
+                <div class="md-service-row">
+                  <div>
+                    <strong>Consulenza nutrizione sportiva</strong><br>
+                    <span>Piano su carichi di allenamento e recupero</span>
+                  </div>
+                  <span>~60 min</span>
+                </div>
+              </div>
+
+              <a class="btn btn--primary" style="width:100%" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">
+                Scegli data e ora su MioDottore
+              </a>
+              <p style="font-size:0.76rem; color:var(--ink-400); text-align:center; margin:0.75rem 0 0;">
+                Una volta collegato il widget ufficiale dall'account MioDottore, il calendario interattivo apparirà direttamente in questo riquadro.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Agenda Proprietario Studio (Anteprima Opzione 2) -->
+        <div class="booking-panel" id="panel-agenda-studio" role="tabpanel">
+          <div class="agenda-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <div>
+              <strong>Anteprima Opzione 2 (Agenda proprietaria):</strong> questo calendario funziona in modo indipendente solo su questo sito. È tecnicamente pronto, ma per visibilità su Google e acquisizione di nuovi pazienti resta consigliata l'integrazione con <strong>MioDottore</strong>.
+            </div>
+          </div>
+
+          <div id="agendaWorkspace">
+            <div class="agenda-grid">
+              <div>
+                <span class="field-label">1. Tipo di visita</span>
+                <div class="service-options" id="serviceOptions">
+                  <button type="button" class="service-opt is-selected" data-service="prima-visita" data-label="Prima visita nutrizionale (60 min)">
+                    <div>
+                      <strong>Prima visita nutrizionale</strong>
+                      <small>Anamnesi completa, BIA e Handgrip test</small>
+                    </div>
+                    <small>60 min</small>
+                  </button>
+                  <button type="button" class="service-opt" data-service="controllo" data-label="Visita di controllo (30 min)">
+                    <div>
+                      <strong>Visita di controllo</strong>
+                      <small>Monitoraggio progressi e adeguamento piano</small>
+                    </div>
+                    <small>30 min</small>
+                  </button>
+                  <button type="button" class="service-opt" data-service="sportiva" data-label="Consulenza nutrizione sportiva (60 min)">
+                    <div>
+                      <strong>Consulenza nutrizione sportiva</strong>
+                      <small>Carichi di lavoro, energia e recupero</small>
+                    </div>
+                    <small>60 min</small>
+                  </button>
+                </div>
+
+                <span class="field-label">2. Seleziona giorno e orario</span>
+                <div class="day-strip" id="dayStrip"></div>
+                <div class="slot-grid" id="slotGrid">
+                  <button type="button" class="slot-btn" data-slot="09:30">09:30</button>
+                  <button type="button" class="slot-btn is-selected" data-slot="10:30">10:30</button>
+                  <button type="button" class="slot-btn" data-slot="11:30">11:30</button>
+                  <button type="button" class="slot-btn" data-slot="15:30">15:30</button>
+                  <button type="button" class="slot-btn" data-slot="16:30">16:30</button>
+                  <button type="button" class="slot-btn" data-slot="17:30">17:30</button>
+                </div>
+              </div>
+
+              <form class="agenda-form" id="studioBookingForm">
+                <span class="field-label">3. Dati essenziali di contatto</span>
+
+                <div class="booking-summary" id="bookingSummary"></div>
+
+                <div class="input-group">
+                  <label for="bkName">Nome e Cognome</label>
+                  <input id="bkName" name="name" type="text" required placeholder="Es. Mario Rossi" autocomplete="name">
+                </div>
+                <div class="input-group">
+                  <label for="bkPhone">Telefono / WhatsApp</label>
+                  <input id="bkPhone" name="phone" type="tel" required placeholder="+39 333 000 0000" autocomplete="tel">
+                </div>
+                <div class="input-group">
+                  <label for="bkEmail">Email per conferma</label>
+                  <input id="bkEmail" name="email" type="email" required placeholder="nome@esempio.it" autocomplete="email">
+                </div>
+
+                <label class="gdpr-check">
+                  <input type="checkbox" required>
+                  <span>Dichiaro di aver letto la <a href="https://donatinogravina.it/privacy-policy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">Privacy Policy</a>. Per tutela GDPR, i dettagli clinici saranno discussi solo in studio.</span>
+                </label>
+
+                <button class="btn btn--primary" type="submit">Invia richiesta di prenotazione</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="booking-confirmed" id="bookingConfirmed">
+            <div class="booking-confirmed__icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <h3 style="font-family:var(--font-serif); color:var(--green-900); margin:0 0 0.5rem;">Richiesta registrata (Demo)</h3>
+            <p id="confirmedDetails" style="color:var(--ink-500); max-width:48ch; margin:0 auto 1.25rem;"></p>
+            <button type="button" class="btn btn--ghost btn--sm" id="resetBookingBtn">Prenota un altro orario</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div data-reveal>
+          <span class="eyebrow">Domande Frequenti</span>
+          <h2 class="section-title">Come funziona la visita, senza dubbi</h2>
+          <p class="section-lead" style="margin-bottom:1.5rem">
+            Qui trovi le risposte alle domande più ricorrenti. Se hai un'esigenza specifica, scrivimi direttamente: rispondo io in prima persona.
+          </p>
+          <a class="btn btn--ghost" href="#contatti">Scrivimi una domanda</a>
+        </div>
+
+        <div class="faq-list" data-reveal style="--delay:90ms">
+          <div class="faq-item is-open">
+            <button class="faq-trigger" type="button" aria-expanded="true">
+              <span>Devo seguire una dieta rigida?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <p>No. Il piano viene costruito sulle tue abitudini reali, sui tuoi orari e sui gusti alimentari. Una dieta troppo restrittiva porta quasi sempre all'abbandono dopo poche settimane.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Come si svolge la prima visita?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <p>Dura circa un'ora. Raccogliamo la storia clinica e alimentare, esaminiamo eventuali referti recenti ed eseguiamo le misurazioni antropometriche, la bioimpedenziometria (BIA) e l'Handgrip test.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>È necessario portare gli esami del sangue?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <p>Se hai analisi ematochimiche svolte negli ultimi 6–12 mesi (emocromo, glicemia, profilo lipidico, funzionalità epatica e tiroidea) portale con te: aiutano a calibrare il piano con maggiore precisione. Se non le hai, possiamo comunque fare la prima visita.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Riceverò un piano alimentare personalizzato?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <p>Sì. Dopo l'elaborazione dei dati raccolti in visita riceverai il tuo piano dettagliato con porzioni, alternative pratiche e indicazioni operative per organizzare spesa e pasti.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Quanto dura il percorso e con quale frequenza sono i controlli?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <p>La durata dipende dagli obiettivi clinici e dal punto di partenza. In genere i controlli si fissano ogni 3–4 settimane per verificare massa magra, idratazione e aderenza, apportando gli aggiustamenti necessari.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Per quali esigenze è indicato un percorso nutrizionale?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer__inner">
+                <p>Oltre a sovrappeso e obesità, seguo pazienti con sindrome metabolica, dislipidemie (colesterolo e trigliceridi alti), supporto nutrizionale in patologie infiammatorie croniche come psoriasi e idrosadenite suppurativa, e sportivi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="section section--tinted" id="blog">
+      <div class="container">
+        <div class="blog-head" data-reveal>
+          <div>
+            <span class="eyebrow">Spazio Salute e Approfondimenti</span>
+            <h2 class="section-title" style="margin-bottom:0">Articoli clinici e ricette pratiche</h2>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filtra articoli per categoria">
+            <button type="button" class="filter-pill is-active" data-filter="all">Tutti</button>
+            <button type="button" class="filter-pill" data-filter="nutrizione">Nutrizione</button>
+            <button type="button" class="filter-pill" data-filter="ricette">Ricette</button>
+            <button type="button" class="filter-pill" data-filter="benessere">Benessere</button>
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+          <article class="article-card" data-category="ricette" data-reveal>
+            <div class="article-card__img">
+              <img src="assets/img/blog-bowl.jpg" alt="Bowl proteico post-allenamento" loading="lazy">
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="article-meta__cat">Ricette</span>
+                <span>2 Lug 2026 · 4 min</span>
+              </div>
+              <h3>Bowl proteico post-allenamento: ricetta in 15 minuti</h3>
+              <p>Un piatto bilanciato tra proteine ad alto valore biologico e carboidrati complessi per facilitare il recupero quando si ha poco tempo.</p>
+              <a class="percorso-link" href="https://donatinogravina.it/blog/bowl-proteico-post-allenamento-ricetta-in-15-minuti" target="_blank" rel="noopener noreferrer">
+                Leggi l'articolo
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card" data-category="nutrizione" data-reveal style="--delay:70ms">
+            <div class="article-card__img">
+              <img src="assets/img/blog-metabolica.jpg" alt="Sindrome metabolica" loading="lazy">
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="article-meta__cat">Nutrizione</span>
+                <span>10 Giu 2026 · 5 min</span>
+              </div>
+              <h3>Sindrome metabolica: i primi segnali da non ignorare</h3>
+              <p>Glicemia a digiuno, circonferenza vita e pressione: come leggere per tempo gli indicatori metabolici prima che diventino un problema cronico.</p>
+              <a class="percorso-link" href="https://donatinogravina.it/blog/sindrome-metabolica-i-primi-segnali-da-non-ignorare" target="_blank" rel="noopener noreferrer">
+                Leggi l'articolo
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card" data-category="ricette" data-reveal style="--delay:140ms">
+            <div class="article-card__img">
+              <img src="assets/img/blog-ricette.jpg" alt="Tre ricette antinfiammatorie" loading="lazy">
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="article-meta__cat">Ricette</span>
+                <span>22 Mag 2026 · 6 min</span>
+              </div>
+              <h3>Tre ricette antinfiammatorie facili da preparare</h3>
+              <p>Abbinamenti quotidiani ricchi di omega-3, polifenoli e fibre per portare in tavola piatti semplici che supportano l'equilibrio metabolico.</p>
+              <a class="percorso-link" href="https://donatinogravina.it/blog/tre-ricette-antinfiammatorie-facili-da-preparare" target="_blank" rel="noopener noreferrer">
+                Leggi l'articolo
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card" data-category="benessere" data-reveal>
+            <div class="article-card__img">
+              <img src="assets/img/blog-performance.jpg" alt="Alimentazione e performance" loading="lazy">
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="article-meta__cat">Benessere</span>
+                <span>14 Apr 2026 · 7 min</span>
+              </div>
+              <h3>Alimentazione e performance: cosa dice la scienza</h3>
+              <p>Idratazione, timing dei carboidrati e quota proteica giornaliera: ciò che funziona davvero negli studi clinici rispetto ai falsi miti da palestra.</p>
+              <a class="percorso-link" href="https://donatinogravina.it/blog/alimentazione-e-performance-cosa-dice-la-scienza" target="_blank" rel="noopener noreferrer">
+                Leggi l'articolo
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card" data-category="nutrizione" data-reveal style="--delay:70ms">
+            <div class="article-card__img">
+              <img src="assets/img/blog-etichette.jpg" alt="Come leggere le etichette alimentari" loading="lazy">
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="article-meta__cat">Nutrizione</span>
+                <span>5 Mar 2026 · 5 min</span>
+              </div>
+              <h3>Come leggere le etichette alimentari senza sbagliare</h3>
+              <p>Ordine degli ingredienti, zuccheri nascosti e grassi saturi: pochi accorgimenti pratici per fare una spesa più consapevole al supermercato.</p>
+              <a class="percorso-link" href="https://donatinogravina.it/blog/come-leggere-le-etichette-alimentari-senza-sbagliare" target="_blank" rel="noopener noreferrer">
+                Leggi l'articolo
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contatti -->
+    <section class="section" id="contatti">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Contatti & Studio</span>
+          <h2 class="section-title">Dove ricevo a Napoli</h2>
+          <p class="section-lead">
+            Lo studio si trova in Via Guglielmo Sagrera 9, Napoli. Si riceve esclusivamente su appuntamento.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card" data-reveal>
+            <ul class="contact-list">
+              <li>
+                <div class="contact-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Studio</strong>
+                  <span>Via Guglielmo Sagrera, 9 — 80128 Napoli (NA)</span>
+                </div>
+              </li>
+              <li>
+                <div class="contact-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                </div>
+                <div>
+                  <strong>Telefono & WhatsApp</strong>
+                  <a href="tel:+393357204529">+39 335 720 4529</a>
+                </div>
+              </li>
+              <li>
+                <div class="contact-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+                </div>
+                <div>
+                  <strong>Email</strong>
+                  <a href="mailto:gravina.donato@gmail.com">gravina.donato@gmail.com</a>
+                </div>
+              </li>
+            </ul>
+
+            <div class="md-actions">
+              <a class="btn btn--miodottore btn--sm" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">MioDottore</a>
+              <a class="btn btn--whatsapp btn--sm" href="https://wa.me/393357204529" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/dott.donatinogravina" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a class="btn btn--ghost btn--sm" href="https://www.linkedin.com/in/donatino-gravina-71372632/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+
+          <div class="map-box" id="mapBox" data-reveal style="--delay:100ms">
+            <div class="map-placeholder" id="mapPlaceholder">
+              <div class="contact-icon" style="margin-inline:auto">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3>Via Guglielmo Sagrera, 9 — Napoli</h3>
+              <p>Per tutelare la tua privacy la mappa di Google Maps viene caricata solo su tua richiesta (verranno caricati cookie di Google).</p>
+              <button type="button" class="btn btn--primary btn--sm" id="loadMapBtn">Carica mappa interattiva</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>Dott. Donatino Gravina</strong>
+          <div>Biologo Nutrizionista · Ordine dei Biologi di Napoli N° AA_101973</div>
+          <div>P.IVA 11105791211 · Via Guglielmo Sagrera, 9 — Napoli</div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#percorsi">Percorsi</a>
+          <a href="#chisono">Chi Sono</a>
+          <a href="#metodo">Il Metodo</a>
+          <a href="#prenota">Prenota</a>
+          <a href="https://donatinogravina.it/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+          <a href="https://donatinogravina.it/termini-e-condizioni" target="_blank" rel="noopener noreferrer">Termini e Condizioni</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Dott. Donatino Gravina — Tutti i diritti riservati.</span>
+        <span>Le informazioni sul sito hanno scopo divulgativo e non sostituiscono il parere medico.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script type="module" src="stethoscope3d.js"></script>
+</body>
+</html>

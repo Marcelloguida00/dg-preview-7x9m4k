@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-extras.css">
 </head>
 <body>
   <!-- 3D Stethoscope Intro Overlay -->
@@ -712,7 +713,7 @@
               </div>
               <h3>Bowl proteico post-allenamento: ricetta in 15 minuti</h3>
               <p>Un piatto bilanciato tra proteine ad alto valore biologico e carboidrati complessi per facilitare il recupero quando si ha poco tempo.</p>
-              <a class="percorso-link" href="https://donatinogravina.it/blog/bowl-proteico-post-allenamento-ricetta-in-15-minuti" target="_blank" rel="noopener noreferrer">
+              <a class="percorso-link" href="#blog-bowl" data-modal="blog-bowl">
                 Leggi l'articolo
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
@@ -730,7 +731,7 @@
               </div>
               <h3>Sindrome metabolica: i primi segnali da non ignorare</h3>
               <p>Glicemia a digiuno, circonferenza vita e pressione: come leggere per tempo gli indicatori metabolici prima che diventino un problema cronico.</p>
-              <a class="percorso-link" href="https://donatinogravina.it/blog/sindrome-metabolica-i-primi-segnali-da-non-ignorare" target="_blank" rel="noopener noreferrer">
+              <a class="percorso-link" href="#blog-metabolica" data-modal="blog-metabolica">
                 Leggi l'articolo
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
@@ -748,7 +749,7 @@
               </div>
               <h3>Tre ricette antinfiammatorie facili da preparare</h3>
               <p>Abbinamenti quotidiani ricchi di omega-3, polifenoli e fibre per portare in tavola piatti semplici che supportano l'equilibrio metabolico.</p>
-              <a class="percorso-link" href="https://donatinogravina.it/blog/tre-ricette-antinfiammatorie-facili-da-preparare" target="_blank" rel="noopener noreferrer">
+              <a class="percorso-link" href="#blog-ricette" data-modal="blog-ricette">
                 Leggi l'articolo
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
@@ -766,7 +767,7 @@
               </div>
               <h3>Alimentazione e performance: cosa dice la scienza</h3>
               <p>Idratazione, timing dei carboidrati e quota proteica giornaliera: ciò che funziona davvero negli studi clinici rispetto ai falsi miti da palestra.</p>
-              <a class="percorso-link" href="https://donatinogravina.it/blog/alimentazione-e-performance-cosa-dice-la-scienza" target="_blank" rel="noopener noreferrer">
+              <a class="percorso-link" href="#blog-performance" data-modal="blog-performance">
                 Leggi l'articolo
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
@@ -784,7 +785,7 @@
               </div>
               <h3>Come leggere le etichette alimentari senza sbagliare</h3>
               <p>Ordine degli ingredienti, zuccheri nascosti e grassi saturi: pochi accorgimenti pratici per fare una spesa più consapevole al supermercato.</p>
-              <a class="percorso-link" href="https://donatinogravina.it/blog/come-leggere-le-etichette-alimentari-senza-sbagliare" target="_blank" rel="noopener noreferrer">
+              <a class="percorso-link" href="#blog-etichette" data-modal="blog-etichette">
                 Leggi l'articolo
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
@@ -875,8 +876,9 @@
           <a href="#chisono">Chi Sono</a>
           <a href="#metodo">Il Metodo</a>
           <a href="#prenota">Prenota</a>
-          <a href="https://donatinogravina.it/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-          <a href="https://donatinogravina.it/termini-e-condizioni" target="_blank" rel="noopener noreferrer">Termini e Condizioni</a>
+          <a href="#privacy" data-modal="privacy">Privacy Policy</a>
+          <a href="#termini" data-modal="terms">Termini e Condizioni</a>
+          <a href="#cookie" data-modal="cookie-prefs">Preferenze Cookie</a>
         </div>
       </div>
 
@@ -893,6 +895,7 @@
   </nav>
 
   <script src="app.js" defer></script>
+  <script src="site-extras.js" defer></script>
   <script type="module" src="stethoscope3d.js"></script>
 </body>
 </html>

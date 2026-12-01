@@ -180,24 +180,7 @@
     });
   });
 
-  /* ------------------------------------------------------------------------
-     7. Privacy-first Click-to-Load Google Maps
-     ------------------------------------------------------------------------ */
-  const loadMapBtn = document.getElementById('loadMapBtn');
-  const mapBox = document.getElementById('mapBox');
-  const mapPlaceholder = document.getElementById('mapPlaceholder');
-
-  if (loadMapBtn && mapBox && mapPlaceholder) {
-    loadMapBtn.addEventListener('click', () => {
-      const iframe = document.createElement('iframe');
-      iframe.title = 'Mappa studio Dott. Donatino Gravina, Via Guglielmo Sagrera 9, Napoli';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      iframe.src = 'https://www.google.com/maps?q=Via+Guglielmo+Sagrera+9,+Napoli&output=embed';
-      mapPlaceholder.remove();
-      mapBox.appendChild(iframe);
-    });
-  }
+  /* Map consent & click-to-load handled by site-extras.js (GDPR cookie manager) */
 
   /* ------------------------------------------------------------------------
      8. Custom Interactive Cursor (Desktop fine pointer only)

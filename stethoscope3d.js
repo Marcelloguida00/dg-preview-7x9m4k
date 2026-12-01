@@ -18,13 +18,13 @@ if (overlay && canvas) {
   function buildStudioEnv(glRenderer) {
     const pmrem = new THREE.PMREMGenerator(glRenderer);
     const envScene = new THREE.Scene();
-    envScene.background = new THREE.Color(0xeef5e7);
+    envScene.background = new THREE.Color(0xf1eee7);
 
     const panels = [
       { pos: [0, 6, 4], scale: [10, 4, 1], color: 0xffffff },
-      { pos: [-6, 2, 2], scale: [5, 8, 1], color: 0xdff0d0 },
+      { pos: [-6, 2, 2], scale: [5, 8, 1], color: 0xfaf9f5 },
       { pos: [6, -1, 3], scale: [5, 7, 1], color: 0xffffff },
-      { pos: [0, -5, 0], scale: [12, 1, 12], color: 0x143e26 },
+      { pos: [0, -5, 0], scale: [12, 1, 12], color: 0x163325 },
     ];
     panels.forEach(({ pos, scale, color }) => {
       const m = new THREE.Mesh(
@@ -299,8 +299,8 @@ if (overlay && canvas) {
     running = true;
     startTime = performance.now();
 
-    const DURATION = 2850;
-    const FADE_START = 1650;
+    const DURATION = 2400;
+    const FADE_START = 1350;
 
     function animate(now) {
       if (!running) return;

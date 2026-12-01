@@ -30,12 +30,10 @@
       if (progressBar) progressBar.style.width = `${pct.toFixed(2)}%`;
       if (header) header.classList.toggle('is-scrolled', scrollY > 18);
 
-      // Subtle hero depth on desktop
       if (heroParallax && !prefersReducedMotion && window.innerWidth > 980 && scrollY < 800) {
-        heroParallax.style.transform = `translate3d(0, ${(scrollY * 0.045).toFixed(1)}px, 0)`;
+        heroParallax.style.transform = `translate3d(0, ${(scrollY * 0.032).toFixed(1)}px, 0)`;
       }
 
-      // Active navigation state
       let activeId = '';
       for (const sec of sections) {
         const rect = sec.getBoundingClientRect();
@@ -46,17 +44,14 @@
       }
       navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === activeId));
 
-      // Timeline spine progress fill
       if (timeline && timelineFill) {
         const rect = timeline.getBoundingClientRect();
         const triggerY = window.innerHeight * 0.62;
-        const raw = (triggerY - rect.top) / rect.height;
-        const clamped = Math.max(0, Math.min(1, raw));
+        const clamped = Math.max(0, Math.min(1, (triggerY - rect.top) / rect.height));
         timelineFill.style.height = `${(clamped * 100).toFixed(1)}%`;
 
         timelineSteps.forEach((step) => {
-          const sRect = step.getBoundingClientRect();
-          step.classList.toggle('is-active', sRect.top < triggerY);
+          step.classList.toggle('is-active', step.getBoundingClientRect().top < triggerY);
         });
       }
 
@@ -92,7 +87,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Scroll reveal & animated stat counters
+     3. Editorial scroll reveal
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && !prefersReducedMotion) {
@@ -105,39 +100,11 @@
           }
         });
       },
-      { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
     );
     revealEls.forEach((el) => revealObs.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  const counterEls = document.querySelectorAll('[data-counter]');
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
-    const counterObs = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = Number(el.dataset.counter);
-          const prefix = el.dataset.prefix || '';
-          const suffix = el.dataset.suffix || '';
-          const duration = 900;
-          const start = performance.now();
-
-          function step(now) {
-            const progress = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
-            if (progress < 1) requestAnimationFrame(step);
-          }
-          requestAnimationFrame(step);
-          observer.unobserve(el);
-        });
-      },
-      { threshold: 0.4 }
-    );
-    counterEls.forEach((el) => counterObs.observe(el));
   }
 
   /* ------------------------------------------------------------------------
@@ -162,7 +129,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     6. Blog Category Filter
+     5. Blog Category Filter
      ------------------------------------------------------------------------ */
   const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
   const articles = Array.from(document.querySelectorAll('.article-card'));
@@ -181,7 +148,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Privacy-first Click-to-Load Google Maps
+     6. Privacy-first Click-to-Load Google Maps
      ------------------------------------------------------------------------ */
   const loadMapBtn = document.getElementById('loadMapBtn');
   const mapBox = document.getElementById('mapBox');
@@ -200,15 +167,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     8. Custom Interactive Cursor (Desktop fine pointer only)
+     7. Understated Editorial Pointer (Desktop fine pointer only)
      ------------------------------------------------------------------------ */
   const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const cursorWrap = document.getElementById('customCursor');
   const cursorDot = document.getElementById('cursorDot');
   const cursorRing = document.getElementById('cursorRing');
-  const cursorLabel = document.getElementById('cursorLabel');
 
-  if (hasFinePointer && !prefersReducedMotion && cursorWrap && cursorDot && cursorRing && cursorLabel) {
+  if (hasFinePointer && !prefersReducedMotion && cursorWrap && cursorDot && cursorRing) {
     document.body.classList.add('has-custom-cursor');
 
     let mouseX = -100;
@@ -216,27 +182,6 @@
     let ringX = -100;
     let ringY = -100;
     let cursorVisible = false;
-
-    function resolveCursorState(target) {
-      if (!target || !target.closest) return { hover: false, label: '' };
-      if (target.closest('input, textarea, select')) return { hover: false, label: '' };
-      if (target.closest('.btn--mrs, .hero__meta-pill')) {
-        return { hover: true, label: 'MRS' };
-      }
-      if (target.closest('a[href="#prenota"], .btn--miodottore, .btn--whatsapp')) {
-        return { hover: true, label: 'Prenota' };
-      }
-      if (target.closest('.article-card')) {
-        return { hover: true, label: 'Leggi' };
-      }
-      if (target.closest('.percorso-card')) {
-        return { hover: true, label: 'Scopri' };
-      }
-      if (target.closest('a, button, .faq-trigger')) {
-        return { hover: true, label: '' };
-      }
-      return { hover: false, label: '' };
-    }
 
     document.addEventListener('pointermove', (e) => {
       mouseX = e.clientX;
@@ -250,12 +195,8 @@
         cursorWrap.classList.add('is-visible');
       }
 
-      const { hover, label } = resolveCursorState(e.target);
-      cursorWrap.classList.toggle('is-hover', hover && !label);
-      cursorWrap.classList.toggle('is-labeled', Boolean(label));
-      if (label && cursorLabel.textContent !== label) {
-        cursorLabel.textContent = label;
-      }
+      const interactive = Boolean(e.target && e.target.closest && e.target.closest('a, button'));
+      cursorWrap.classList.toggle('is-hover', interactive);
     }, { passive: true });
 
     document.addEventListener('pointerdown', () => cursorWrap.classList.add('is-pressed'));
@@ -266,8 +207,8 @@
     });
 
     function tickCursor() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
       cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
       requestAnimationFrame(tickCursor);
     }

@@ -484,6 +484,285 @@ button {
   flex-shrink: 0;
 }
 
+.hero__meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-100);
+  border: 1px solid rgba(96, 131, 52, 0.25);
+  color: var(--green-900);
+  font-weight: 600;
+  transition: transform 220ms var(--ease-spring), background 200ms ease, border-color 200ms ease;
+}
+
+.hero__meta-pill:hover {
+  background: #e2efd6;
+  border-color: var(--olive-600);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   MRS — My Real Size Featured Spotlight
+   ========================================================================== */
+
+.mrs-section {
+  padding-block: clamp(3.2rem, 6vw, 5.2rem);
+}
+
+.mrs-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(2rem, 4.5vw, 3.8rem);
+  align-items: center;
+  padding: clamp(2rem, 4.5vw, 3.4rem);
+  border-radius: 32px;
+  background:
+    radial-gradient(60% 70% at 88% 20%, rgba(125, 172, 138, 0.26), transparent 65%),
+    radial-gradient(50% 60% at 10% 90%, rgba(151, 183, 112, 0.16), transparent 65%),
+    linear-gradient(135deg, #0f321e 0%, #164429 55%, #1c5434 100%);
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 26px 70px rgba(13, 43, 26, 0.22);
+}
+
+.mrs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--olive-300);
+}
+
+.mrs-badge img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px;
+}
+
+.mrs-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 3.3vw, 2.7rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 1.1rem 0 1rem;
+}
+
+.mrs-title em {
+  font-style: italic;
+  color: var(--olive-300);
+  font-weight: 500;
+}
+
+.mrs-lead {
+  color: rgba(255, 255, 255, 0.84);
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
+  margin: 0 0 1.65rem;
+  max-width: 58ch;
+}
+
+.mrs-lead strong {
+  color: #ffffff;
+}
+
+.mrs-points {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1.9rem;
+}
+
+.mrs-point {
+  padding: 0.85rem 1.05rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mrs-point strong {
+  display: block;
+  font-size: 0.93rem;
+  color: var(--olive-300);
+  margin-bottom: 0.2rem;
+}
+
+.mrs-point span {
+  display: block;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+}
+
+.mrs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn--mrs {
+  background: #f7feef;
+  color: var(--green-900);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.btn--mrs:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24);
+}
+
+.btn--mrs-ghost {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.btn--mrs-ghost:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+.mrs-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+}
+
+.mrs-rings {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  display: grid;
+  place-items: center;
+}
+
+.mrs-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(183, 212, 147, 0.34);
+  animation: mrsBreathe 5.5s ease-in-out infinite;
+}
+
+.mrs-ring--1 {
+  width: 310px;
+  height: 310px;
+  border-style: dashed;
+  border-color: rgba(183, 212, 147, 0.26);
+  animation-delay: 0s;
+}
+
+.mrs-ring--2 {
+  width: 252px;
+  height: 252px;
+  border-color: rgba(183, 212, 147, 0.42);
+  animation-delay: 0.5s;
+}
+
+.mrs-ring--3 {
+  width: 196px;
+  height: 196px;
+  border-color: rgba(125, 172, 138, 0.65);
+  background: rgba(125, 172, 138, 0.08);
+  animation-delay: 1s;
+}
+
+.mrs-ring--4 {
+  width: 146px;
+  height: 146px;
+  border-color: rgba(247, 254, 239, 0.6);
+  background: rgba(247, 254, 239, 0.08);
+  animation-delay: 1.5s;
+}
+
+@keyframes mrsBreathe {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.045); opacity: 1; }
+}
+
+.mrs-core {
+  position: relative;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: #f7feef;
+  color: var(--green-900);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.26);
+  text-align: center;
+}
+
+.mrs-core img {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 2px;
+}
+
+.mrs-core strong {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.mrs-core span {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--olive-600);
+  margin-top: 2px;
+}
+
+.mrs-tag-card {
+  position: absolute;
+  bottom: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.05rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--green-900);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.mrs-tag-card__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #25a56a;
+  box-shadow: 0 0 0 4px rgba(37, 165, 106, 0.2);
+}
+
+.mrs-tag-card strong {
+  display: block;
+  font-size: 0.84rem;
+  line-height: 1.15;
+}
+
+.mrs-tag-card span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-500);
+}
+
 .hero-visual {
   position: relative;
 }
@@ -988,7 +1267,7 @@ button {
 }
 
 /* ==========================================================================
-   Booking Hub (Opzione 1 MioDottore + Opzione 2 Demo Agenda Studio)
+   Booking Hub (MioDottore)
    ========================================================================== */
 
 .booking-section {
@@ -1205,7 +1484,7 @@ button {
   gap: 0.75rem;
 }
 
-/* Opzione 2 Interactive Studio Calendar */
+/* Studio form helpers */
 .agenda-banner {
   display: flex;
   align-items: flex-start;
@@ -1804,6 +2083,7 @@ button {
   }
 
   .hero-grid,
+  .mrs-card,
   .about-grid,
   .method-layout,
   .md-grid,

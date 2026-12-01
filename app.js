@@ -141,134 +141,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Booking Hub (Tabs + Opzione 2 interactive calendar demo)
-     ------------------------------------------------------------------------ */
-  const tabBtns = Array.from(document.querySelectorAll('.booking-tab'));
-  const panels = {
-    miodottore: document.getElementById('panel-miodottore'),
-    'agenda-studio': document.getElementById('panel-agenda-studio'),
-  };
-
-  function activateTab(tabKey) {
-    tabBtns.forEach((btn) => {
-      const active = btn.dataset.tab === tabKey;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-    Object.entries(panels).forEach(([key, panel]) => {
-      if (panel) panel.classList.toggle('is-active', key === tabKey);
-    });
-  }
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
-  });
-
-  // Build next 5 working days dynamically
-  const dayStrip = document.getElementById('dayStrip');
-  const serviceOptions = Array.from(document.querySelectorAll('.service-opt'));
-  const slotBtns = Array.from(document.querySelectorAll('.slot-btn'));
-  const summaryEl = document.getElementById('bookingSummary');
-  const bookingForm = document.getElementById('studioBookingForm');
-  const workspaceEl = document.getElementById('agendaWorkspace');
-  const confirmedEl = document.getElementById('bookingConfirmed');
-  const confirmedDetails = document.getElementById('confirmedDetails');
-  const resetBookingBtn = document.getElementById('resetBookingBtn');
-
-  const dayNames = ['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'];
-  const monthNames = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
-
-  const state = {
-    serviceLabel: 'Prima visita nutrizionale (60 min)',
-    dateLabel: '',
-    slot: '10:30',
-  };
-
-  if (dayStrip) {
-    const cursor = new Date();
-    let added = 0;
-    while (added < 5) {
-      cursor.setDate(cursor.getDate() + 1);
-      const dow = cursor.getDay();
-      if (dow === 0 || dow === 6) continue; // skip weekends
-
-      const dLabel = `${dayNames[dow]} ${cursor.getDate()} ${monthNames[cursor.getMonth()]}`;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `day-btn${added === 0 ? ' is-selected' : ''}`;
-      btn.dataset.date = dLabel;
-      btn.innerHTML = `<span>${dayNames[dow]}</span><strong>${cursor.getDate()} ${monthNames[cursor.getMonth()]}</strong>`;
-
-      if (added === 0) state.dateLabel = dLabel;
-
-      btn.addEventListener('click', () => {
-        dayStrip.querySelectorAll('.day-btn').forEach((b) => b.classList.remove('is-selected'));
-        btn.classList.add('is-selected');
-        state.dateLabel = dLabel;
-        renderSummary();
-      });
-
-      dayStrip.appendChild(btn);
-      added++;
-    }
-  }
-
-  function renderSummary() {
-    if (!summaryEl) return;
-    summaryEl.innerHTML = `<strong>Riepilogo:</strong> ${state.serviceLabel} · ${state.dateLabel} alle <strong>${state.slot}</strong>`;
-  }
-
-  serviceOptions.forEach((opt) => {
-    opt.addEventListener('click', () => {
-      serviceOptions.forEach((o) => o.classList.remove('is-selected'));
-      opt.classList.add('is-selected');
-      state.serviceLabel = opt.dataset.label;
-      renderSummary();
-    });
-  });
-
-  slotBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      slotBtns.forEach((b) => b.classList.remove('is-selected'));
-      btn.classList.add('is-selected');
-      state.slot = btn.dataset.slot;
-      renderSummary();
-    });
-  });
-
-  // Pre-select service when clicking a pathway CTA
-  document.querySelectorAll('[data-select-service]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const key = link.dataset.selectService;
-      const targetOpt = serviceOptions.find((o) => o.dataset.service === key);
-      if (targetOpt) targetOpt.click();
-    });
-  });
-
-  renderSummary();
-
-  if (bookingForm && workspaceEl && confirmedEl) {
-    bookingForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('bkName').value.trim();
-      const email = document.getElementById('bkEmail').value.trim();
-      confirmedDetails.textContent =
-        `Grazie ${name}. La richiesta per "${state.serviceLabel}" (${state.dateLabel}, ore ${state.slot}) è pronta per essere inviata con conferma a ${email}.`;
-      workspaceEl.style.display = 'none';
-      confirmedEl.classList.add('is-visible');
-    });
-
-    if (resetBookingBtn) {
-      resetBookingBtn.addEventListener('click', () => {
-        bookingForm.reset();
-        confirmedEl.classList.remove('is-visible');
-        workspaceEl.style.display = '';
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Smooth FAQ Accordion
+     4. Smooth FAQ Accordion
      ------------------------------------------------------------------------ */
   const faqItems = Array.from(document.querySelectorAll('.faq-item'));
   faqItems.forEach((item) => {
@@ -347,6 +220,9 @@
     function resolveCursorState(target) {
       if (!target || !target.closest) return { hover: false, label: '' };
       if (target.closest('input, textarea, select')) return { hover: false, label: '' };
+      if (target.closest('.btn--mrs, .hero__meta-pill')) {
+        return { hover: true, label: 'MRS' };
+      }
       if (target.closest('a[href="#prenota"], .btn--miodottore, .btn--whatsapp')) {
         return { hover: true, label: 'Prenota' };
       }

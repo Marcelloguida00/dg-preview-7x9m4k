@@ -271,7 +271,7 @@ body.modal-open {
 }
 
 .attestati-block__lead {
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   font-size: 0.92rem;
   color: #5a655d;
 }
@@ -280,53 +280,227 @@ body.modal-open {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.65rem;
+  display: block;
 }
 
-.attestati-item {
+.attestati-list > li {
+  margin: 0;
+  border-bottom: 1px solid rgba(20, 62, 38, 0.12);
+}
+
+.attestati-list > li:first-child {
+  border-top: 1px solid rgba(20, 62, 38, 0.12);
+}
+
+.attestati-row {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  margin: 0;
+  padding: 1rem 0.15rem;
   text-align: left;
-  padding: 0.95rem 1.05rem;
-  border: 1px solid rgba(20, 62, 38, 0.14);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.72);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.attestati-item:hover,
-.attestati-item:focus-visible {
-  border-color: rgba(96, 131, 52, 0.55);
-  background: #fff;
-  outline: none;
-}
-
-.attestati-item__label {
+.attestati-row__text {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+  min-width: 0;
 }
 
-.attestati-item__label strong {
-  font-size: 0.95rem;
+.attestati-row__title {
+  font-size: 0.98rem;
+  font-weight: 600;
   color: #143e26;
+  line-height: 1.35;
 }
 
-.attestati-item__label span {
+.attestati-row__meta {
   font-size: 0.82rem;
   color: #6f7c73;
+  line-height: 1.35;
 }
 
-.attestati-item__cta {
+.attestati-row__cta {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   font-size: 0.82rem;
   font-weight: 600;
   color: #608334;
+  white-space: nowrap;
+}
+
+.attestati-row__chev {
+  display: block;
+}
+
+.attestati-row__cta--soon {
+  color: #7a6a3a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.attestati-row:hover {
+  background: rgba(96, 131, 52, 0.06);
+}
+
+.attestati-row:hover .attestati-row__title {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.attestati-row:hover .attestati-row__cta:not(.attestati-row__cta--soon) {
+  color: #143e26;
+}
+
+.attestati-row:focus {
+  outline: none;
+}
+
+.attestati-row:focus-visible {
+  outline: 2px solid #608334;
+  outline-offset: 2px;
+  background: rgba(96, 131, 52, 0.08);
+}
+
+.attestati-row:active {
+  opacity: 0.92;
+}
+
+@media (max-width: 540px) {
+  .attestati-row {
+    align-items: flex-start;
+    padding: 1rem 0;
+  }
+}
+
+/* --- Selettore sedi (#contatti) ----------------------------------------- */
+.sede-selector {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 0.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(20, 62, 38, 0.12);
+}
+
+.sede-selector__label {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5a655d;
+}
+
+.sede-selector__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.sede-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: #143e26;
+  background: transparent;
+  border: 1px solid rgba(20, 62, 38, 0.18);
+  border-radius: 10px;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.sede-option__city {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sede-option:hover {
+  border-color: rgba(96, 131, 52, 0.55);
+  background: rgba(96, 131, 52, 0.06);
+}
+
+.sede-option:focus {
+  outline: none;
+}
+
+.sede-option:focus-visible {
+  outline: 2px solid #608334;
+  outline-offset: 3px;
+  border-color: #608334;
+}
+
+.sede-option.is-active,
+.sede-option[aria-checked="true"] {
+  background: #143e26;
+  border-color: #143e26;
+  color: #fff;
+  box-shadow: none;
+}
+
+.sede-option.is-active:focus-visible,
+.sede-option[aria-checked="true"]:focus-visible {
+  outline-color: #608334;
+  outline-offset: 3px;
+}
+
+.sede-selector__address {
+  margin: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.sede-selector__address-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6f7c73;
+}
+
+.sede-selector__address-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #143e26;
+  line-height: 1.35;
+}
+
+@media (max-width: 360px) {
+  .sede-selector__options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sede-option,
+  .attestati-row {
+    transition: none;
+  }
 }
 
 .percorso-card__actions {
@@ -478,5 +652,23 @@ body.modal-open {
   .cookie-banner__actions .ck-btn {
     flex: 1 1 auto;
     text-align: center;
+  }
+}
+
+@media (max-width: 900px) {
+  .cookie-banner {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    max-width: none;
+    transform: translateY(24px);
+  }
+  .cookie-banner.is-visible {
+    transform: translateY(0);
+  }
+  body.modal-open {
+    position: fixed;
+    inset: 0;
+    width: 100%;
   }
 }

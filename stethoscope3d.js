@@ -7,7 +7,7 @@ const skipBtn = document.getElementById('skipIntroBtn');
 const replayBtn = document.getElementById('replayIntroBtn');
 
 if (overlay && canvas) {
-  let renderer, scene, camera, biaGroup, scanPlane, electrodeGlow, rafId;
+  let renderer, scene, camera, appleGroup, leafMesh, highlightMesh, rafId;
   let running = false;
   let startTime = 0;
   let pointerX = 0;
@@ -48,178 +48,162 @@ if (overlay && canvas) {
     return mat;
   }
 
-  /** Procedural BIA analyzer: body + LCD + hand electrodes + current pulse */
-  function createBiaAnalyzer() {
+  /** Procedural green apple: lathe body + stem + leaf + soft highlight */
+  function createGreenApple() {
     const group = new THREE.Group();
 
-    const shellMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0xf4f7f2,
-      metalness: 0.18,
-      roughness: 0.32,
-      clearcoat: 0.55,
-      clearcoatRoughness: 0.2,
-    }));
-
-    const darkMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0x1d3a28,
-      metalness: 0.45,
-      roughness: 0.28,
-      clearcoat: 0.35,
-    }));
-
-    const accentMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0x608334,
-      metalness: 0.2,
-      roughness: 0.35,
+    const skinMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x74b33f,
+      metalness: 0.02,
+      roughness: 0.42,
       clearcoat: 0.4,
+      clearcoatRoughness: 0.35,
+      envMapIntensity: 0.9,
     }));
 
-    const chromeMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0xd8e0d6,
-      metalness: 0.9,
-      roughness: 0.18,
-      clearcoat: 0.5,
+    const skinDarkMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x4f8a28,
+      metalness: 0.02,
+      roughness: 0.55,
+      clearcoat: 0.2,
+      clearcoatRoughness: 0.45,
     }));
 
-    const screenMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0x0d2216,
-      metalness: 0.1,
-      roughness: 0.2,
-      emissive: 0x2f5a38,
-      emissiveIntensity: 0.55,
+    const stemMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x5a3a1e,
+      metalness: 0.15,
+      roughness: 0.72,
     }));
 
-    const glowMat = registerMat(new THREE.MeshBasicMaterial({
-      color: 0xa8ca7e,
-      transparent: true,
-      opacity: 0.55,
+    const leafMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x3f7a28,
+      metalness: 0.02,
+      roughness: 0.55,
+      side: THREE.DoubleSide,
+      clearcoat: 0.25,
     }));
 
-    // Main handheld analyzer body
-    const body = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.92, 0.28), shellMat);
-    body.position.set(0, 0.15, 0);
+    const calyxMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x3d6b24,
+      metalness: 0.02,
+      roughness: 0.6,
+    }));
+
+    // Apple silhouette — Catmull-Rom through squat apple control points
+    const anchors = [
+      [0.01, -0.98],
+      [0.48, -0.94],
+      [0.82, -0.72],
+      [1.00, -0.38],
+      [1.06, 0.00],
+      [1.02, 0.32],
+      [0.90, 0.60],
+      [0.68, 0.82],
+      [0.36, 0.96],
+      [0.12, 0.99],
+      [0.03, 0.88],
+    ];
+    const curve = new THREE.CatmullRomCurve3(
+      anchors.map(([r, y]) => new THREE.Vector3(r, y, 0)),
+      false,
+      'catmullrom',
+      0.35
+    );
+    const profile = curve.getPoints(96).map((p) => new THREE.Vector2(Math.max(0.01, p.x), p.y));
+
+    const bodyGeo = new THREE.LatheGeometry(profile, 96);
+    bodyGeo.computeVertexNormals();
+    const body = new THREE.Mesh(bodyGeo, skinMat);
+    body.scale.set(1.06, 1.0, 1.06);
     group.add(body);
 
-    // Soft edge bevels (side rails)
-    [-0.78, 0.78].forEach((x) => {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.88, 0.3), accentMat);
-      rail.position.set(x, 0.15, 0);
-      group.add(rail);
-    });
+    // Soft cheek shadow (subtle, not a second shell)
+    const blush = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 24, 18),
+      skinDarkMat
+    );
+    blush.position.set(-0.42, 0.08, 0.62);
+    blush.scale.set(0.7, 0.95, 0.35);
+    group.add(blush);
 
-    // LCD screen
-    const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.52, 0.04), darkMat);
-    bezel.position.set(0, 0.28, 0.16);
-    group.add(bezel);
+    // Top dimple ring
+    const dimple = new THREE.Mesh(
+      new THREE.TorusGeometry(0.16, 0.045, 12, 28),
+      calyxMat
+    );
+    dimple.rotation.x = Math.PI / 2;
+    dimple.position.set(0, 0.92, 0);
+    group.add(dimple);
 
-    const screen = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.42, 0.03), screenMat);
-    screen.position.set(0, 0.28, 0.185);
-    group.add(screen);
+    // Stem
+    const stem = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.035, 0.048, 0.32, 12),
+      stemMat
+    );
+    stem.position.set(0.02, 1.08, 0);
+    stem.rotation.z = 0.18;
+    stem.rotation.x = -0.08;
+    group.add(stem);
 
-    // Scanning plane on LCD
-    scanPlane = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.02, 0.035),
+    const stemTip = new THREE.Mesh(
+      new THREE.SphereGeometry(0.04, 10, 8),
+      stemMat
+    );
+    stemTip.position.set(0.055, 1.24, -0.01);
+    group.add(stemTip);
+
+    // Leaf
+    const leafShape = new THREE.Shape();
+    leafShape.moveTo(0, 0);
+    leafShape.bezierCurveTo(0.18, 0.08, 0.42, 0.22, 0.55, 0.48);
+    leafShape.bezierCurveTo(0.42, 0.62, 0.18, 0.55, 0, 0.42);
+    leafShape.bezierCurveTo(-0.12, 0.28, -0.08, 0.1, 0, 0);
+    const leafGeo = new THREE.ShapeGeometry(leafShape, 16);
+    leafGeo.rotateX(-Math.PI / 2.3);
+    leafMesh = new THREE.Mesh(leafGeo, leafMat);
+    leafMesh.position.set(0.06, 1.05, 0.02);
+    leafMesh.rotation.y = 0.55;
+    leafMesh.rotation.z = -0.35;
+    leafMesh.scale.set(0.85, 0.85, 0.85);
+    group.add(leafMesh);
+
+    // Leaf vein
+    const vein = new THREE.Mesh(
+      new THREE.BoxGeometry(0.012, 0.02, 0.38),
+      registerMat(new THREE.MeshBasicMaterial({ color: 0x2f5a1c }))
+    );
+    vein.position.set(0.22, 0.02, 0.18);
+    vein.rotation.y = 0.35;
+    leafMesh.add(vein);
+
+    // Specular catch light (fake specular disc)
+    highlightMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 16, 12),
       registerMat(new THREE.MeshBasicMaterial({
-        color: 0xc5e39a,
+        color: 0xe8f6d4,
         transparent: true,
-        opacity: 0.85,
-        side: THREE.DoubleSide,
+        opacity: 0.28,
       }))
     );
-    scanPlane.position.set(0, 0.38, 0.205);
-    group.add(scanPlane);
+    highlightMesh.position.set(0.55, 0.35, 0.75);
+    highlightMesh.scale.set(1, 1.2, 0.35);
+    group.add(highlightMesh);
 
-    // Mini waveform bars on screen
-    for (let i = 0; i < 7; i += 1) {
-      const barH = 0.08 + (i % 3) * 0.05;
-      const bar = new THREE.Mesh(
-        new THREE.BoxGeometry(0.06, barH, 0.02),
-        registerMat(new THREE.MeshBasicMaterial({ color: 0x8fbf5a, transparent: true, opacity: 0.9 }))
-      );
-      bar.position.set(-0.36 + i * 0.12, 0.18 + barH * 0.35, 0.205);
-      group.add(bar);
-    }
-
-    // Control dial + status LED
-    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 28), chromeMat);
-    dial.rotation.x = Math.PI / 2;
-    dial.position.set(-0.48, -0.18, 0.17);
-    group.add(dial);
-
-    const led = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), glowMat);
-    led.position.set(0.52, -0.18, 0.18);
-    group.add(led);
-    electrodeGlow = led;
-
-    // Hand electrode grips (left / right)
-    [-1, 1].forEach((side) => {
-      const grip = new THREE.Group();
-      const handle = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09, 0.1, 0.72, 24),
-        darkMat
-      );
-      handle.rotation.z = Math.PI / 2;
-      grip.add(handle);
-
-      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 24), chromeMat);
-      pad.rotation.z = Math.PI / 2;
-      pad.position.x = side * 0.28;
-      grip.add(pad);
-
-      const contact = new THREE.Mesh(
-        new THREE.TorusGeometry(0.11, 0.018, 12, 28),
-        glowMat.clone()
-      );
-      fadeMaterials.push(contact.material);
-      contact.rotation.y = Math.PI / 2;
-      contact.position.x = side * 0.28;
-      grip.add(contact);
-
-      grip.position.set(side * 1.22, 0.12, 0.02);
-      grip.rotation.z = side * 0.08;
-      group.add(grip);
-
-      // Cable from body to grip
-      const cable = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.72, -0.22, 0.05),
-        new THREE.Vector3(side * 0.92, -0.42, 0.08),
-        new THREE.Vector3(side * 1.08, -0.18, 0.04),
-        new THREE.Vector3(side * 1.18, 0.05, 0.02),
-      ]);
-      group.add(
-        new THREE.Mesh(
-          new THREE.TubeGeometry(cable, 40, 0.022, 10, false),
-          accentMat
-        )
-      );
-    });
-
-    // Footplate / base electrode strip (composition cue)
-    const base = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 0.7), shellMat);
-    base.position.set(0, -0.78, 0.05);
-    group.add(base);
-
-    const basePadL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.03, 0.42), chromeMat);
-    basePadL.position.set(-0.42, -0.72, 0.05);
-    group.add(basePadL);
-    const basePadR = basePadL.clone();
-    basePadR.position.x = 0.42;
-    group.add(basePadR);
-
-    // Soft current arc between hand electrodes
-    const arc = new THREE.Mesh(
-      new THREE.TorusGeometry(1.15, 0.012, 10, 64, Math.PI * 0.85),
+    // Soft ground contact shadow cue
+    const shadow = new THREE.Mesh(
+      new THREE.CircleGeometry(0.95, 48),
       registerMat(new THREE.MeshBasicMaterial({
-        color: 0xa8ca7e,
+        color: 0x0d2216,
         transparent: true,
-        opacity: 0.35,
+        opacity: 0.18,
       }))
     );
-    arc.rotation.x = Math.PI / 2.4;
-    arc.position.set(0, 0.35, 0.2);
-    group.add(arc);
+    shadow.rotation.x = -Math.PI / 2;
+    shadow.position.y = -1.12;
+    group.add(shadow);
 
-    group.position.set(0, 0.35, 0);
+    group.position.set(0, 0.2, 0);
+    group.scale.setScalar(1.15);
     return group;
   }
 
@@ -232,27 +216,27 @@ if (overlay && canvas) {
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.15;
 
     scene = new THREE.Scene();
     scene.environment = buildStudioEnv(renderer);
 
     camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-    camera.position.set(0, 0.15, 7.2);
+    camera.position.set(0, 0.35, 6.4);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
     keyLight.position.set(4, 6, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa8ca7e, 1.4);
+    const rimLight = new THREE.DirectionalLight(0xa8ca7e, 1.5);
     rimLight.position.set(-5, 2, -3);
     scene.add(rimLight);
 
-    const fillLight = new THREE.AmbientLight(0xf7feef, 0.72);
+    const fillLight = new THREE.AmbientLight(0xf7feef, 0.75);
     scene.add(fillLight);
 
-    biaGroup = createBiaAnalyzer();
-    scene.add(biaGroup);
+    appleGroup = createGreenApple();
+    scene.add(appleGroup);
 
     handleResize();
     window.addEventListener('resize', handleResize);
@@ -296,7 +280,8 @@ if (overlay && canvas) {
     if (replayBtn) replayBtn.classList.remove('is-visible');
 
     fadeMaterials.forEach((m) => { m.opacity = 1; });
-    biaGroup.scale.setScalar(0.9);
+    if (highlightMesh) highlightMesh.material.opacity = 0.28;
+    appleGroup.scale.setScalar(1.05);
     handleResize();
 
     running = true;
@@ -313,23 +298,18 @@ if (overlay && canvas) {
       const enterP = Math.min(1, elapsed / 750);
       const enterEase = 1 - Math.pow(1 - enterP, 3);
 
-      const floatY = Math.sin(elapsed * 0.0022) * 0.06;
-      biaGroup.rotation.y = -0.45 + enterEase * 0.45 + elapsed * 0.00032 + pointerX * 0.14;
-      biaGroup.rotation.x = 0.1 + Math.sin(elapsed * 0.0014) * 0.05 + pointerY * 0.08;
-      biaGroup.rotation.z = -0.04 + Math.cos(elapsed * 0.0016) * 0.025;
+      const floatY = Math.sin(elapsed * 0.0022) * 0.05;
+      appleGroup.rotation.y = -0.55 + enterEase * 0.55 + elapsed * 0.00038 + pointerX * 0.16;
+      appleGroup.rotation.x = 0.08 + Math.sin(elapsed * 0.0014) * 0.04 + pointerY * 0.07;
+      appleGroup.rotation.z = -0.03 + Math.cos(elapsed * 0.0015) * 0.02;
 
-      // LCD scan line
-      if (scanPlane) {
-        const scanCycle = (elapsed % 1100) / 1100;
-        scanPlane.position.y = 0.42 - scanCycle * 0.28;
-        scanPlane.material.opacity = 0.35 + (1 - Math.abs(scanCycle - 0.5) * 2) * 0.5;
+      if (leafMesh) {
+        leafMesh.rotation.z = -0.35 + Math.sin(elapsed * 0.004) * 0.08;
+        leafMesh.rotation.y = 0.55 + Math.cos(elapsed * 0.0032) * 0.05;
       }
 
-      // Electrode LED pulse (current flow cue)
-      if (electrodeGlow) {
-        const pulse = 0.45 + Math.sin(elapsed * 0.01) * 0.35;
-        electrodeGlow.material.opacity = pulse;
-        electrodeGlow.scale.setScalar(0.9 + pulse * 0.35);
+      if (highlightMesh) {
+        highlightMesh.material.opacity = 0.18 + Math.sin(elapsed * 0.003) * 0.1;
       }
 
       if (elapsed >= FADE_START) {
@@ -338,11 +318,12 @@ if (overlay && canvas) {
         const fadeEase = fadeP * fadeP * (3 - 2 * fadeP);
         const alpha = Math.max(0, 1 - fadeEase);
         fadeMaterials.forEach((m) => { m.opacity = alpha; });
-        biaGroup.position.y = 0.35 + floatY + fadeEase * 0.5;
-        biaGroup.scale.setScalar(1 + fadeEase * 0.12);
+        if (highlightMesh) highlightMesh.material.opacity = 0.28 * alpha;
+        appleGroup.position.y = 0.2 + floatY + fadeEase * 0.45;
+        appleGroup.scale.setScalar(1.15 + fadeEase * 0.1);
       } else {
-        biaGroup.position.y = 0.35 + floatY;
-        biaGroup.scale.setScalar(0.84 + enterEase * 0.16);
+        appleGroup.position.y = 0.2 + floatY;
+        appleGroup.scale.setScalar(0.95 + enterEase * 0.2);
       }
 
       renderer.render(scene, camera);
@@ -362,7 +343,8 @@ if (overlay && canvas) {
 
   const skipRequested = new URLSearchParams(window.location.search).get('skipIntro') === '1';
   const v3DefaultOff = document.body.classList.contains('page-v3');
-  if (skipRequested || v3DefaultOff || overlay.classList.contains('is-done')) {
+  const mobileSkip = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  if (skipRequested || v3DefaultOff || mobileSkip || overlay.classList.contains('is-done')) {
     finishIntro();
   } else {
     startIntro();

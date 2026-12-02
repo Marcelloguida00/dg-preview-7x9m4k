@@ -18,7 +18,7 @@
 
 ## Fatto (risposte utente 2026-12-02)
 - Intro 3D = analizzatore BIA (no stetoscopio)
-- Attestati JPG on-demand in modale (Medicina Narrativa + ZOÈ; CF oscurato)
+- Attestati JPG on-demand in modale (Medicina Narrativa + ZOÈ; CF visibile su richiesta)
 - Padelness = fiera + foto + link padelness.it
 - Studio Saviano: Via Carmine Sommese Chirurgo 9, 80039
 - Ordine AA_101973 confermato; privacy = bozza LEG ok
@@ -26,7 +26,8 @@
 
 ## Deferred
 - NutriDoc prezzi 80/50 (domanda non risposta → restano fuori pagina)
-- Google Calendar Appointments (dopo)
+- Google Calendar Appointments: sezione #prenota con iframe gated (serve data-gcal-src)
 - Logo Ordine (opzionale)
 - Pagine SEO area; publish Framer
 - Write su org GitHub / merge PR #1
+- Intro 3D: mela verde procedurale (sostituisce BIA)

@@ -7,7 +7,7 @@
 - Percorso + FAQ colon irritabile / gonfiore
 - Ordine Campania e Molise; logo Ordine tolto
 - No «100%» / «Diagnostica»; BIA = composizione; Handgrip riformulato
-- FAQ costi/durata/online; background farmaceutico chiaro
+- FAQ costi/durata/online; niente background farmaceutico in bio
 - Blog: metabolica, etichette, ricette, performance, bowl (grammature)
 - Privacy: Contatti, conservazione, WhatsApp no clinici, CAP **80129**, no LI marketing, Fonts post-consenso
 - JSON-LD LocalBusiness/ProfessionalService

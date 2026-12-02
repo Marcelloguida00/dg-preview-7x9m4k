@@ -16,8 +16,17 @@
 - WhatsApp Contatti con `?text=`
 - Sweep maiuscole percorsi/FAQ/CTA
 
+## Fatto (risposte utente 2026-12-02)
+- Intro 3D = analizzatore BIA (no stetoscopio)
+- Attestati JPG on-demand in modale (Medicina Narrativa + ZOÈ; CF oscurato)
+- Padelness = fiera + foto + link padelness.it
+- Studio Saviano: Via Carmine Sommese Chirurgo 9, 80039
+- Ordine AA_101973 confermato; privacy = bozza LEG ok
+- Blog intestino pubblicato in modal
+
 ## Deferred
-- Blog articolo intestino (prossima run)
-- Conferma Ordine / AA_101973 / logo (umano)
-- Parere legale formale
+- NutriDoc prezzi 80/50 (domanda non risposta → restano fuori pagina)
+- Google Calendar Appointments (dopo)
+- Logo Ordine (opzionale)
 - Pagine SEO area; publish Framer
+- Write su org GitHub / merge PR #1

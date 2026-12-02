@@ -1,4 +1,4 @@
-# Criticità applicate (v1 locale) — aggiornato run-3 2026-12-02
+# Criticità applicate (v1 locale) — aggiornato 2026-12-02
 
 ## Fatto (run precedente + run-3 + focus intestino)
 - Meta/H1 Napoli + **focus intestino/gonfiore/colon irritabile** (title, description, JSON-LD)
@@ -24,10 +24,21 @@
 - Ordine AA_101973 confermato; privacy = bozza LEG ok
 - Blog intestino pubblicato in modal
 
+## Fatto (passata audit Framer → locale, stessa sessione)
+- «Fasi cliniche» → «Fasi del percorso»
+- Blog ricette: titolo/claim senza «ridurre l’infiammazione»; stile mediterraneo
+- Blog metabolica: titolo «criteri da conoscere»; H2 senza sintomi inventati
+- Bowl: carote a julienne (niente «verdure a spicchi»)
+- Hero chip: «colon irritabile» al posto di «IBS»
+- Pagine SEO area: `nutrizionista-colon-irritabile-napoli.html`, `psoriasi-alimentazione-napoli.html`, `sindrome-metabolica-napoli.html`
+- `sitemap.xml` senza `/404`; `robots.txt` con Sitemap
+- Link area in footer home
+
 ## Deferred
 - NutriDoc prezzi 80/50 (domanda non risposta → restano fuori pagina)
-- Google Calendar Appointments: sezione #prenota con iframe gated (serve data-gcal-src)
+- Google Calendar Appointments: sezione #prenota con iframe gated (serve `data-gcal-src`)
 - Logo Ordine (opzionale)
-- Pagine SEO area; publish Framer
+- Publish Framer (workspace ancora da Confirm €206,95)
+- Togliere `noindex` da home + pagine SEO al go-live
 - Write su org GitHub / merge PR #1
 - Intro 3D: mela verde procedurale (sostituisce BIA)

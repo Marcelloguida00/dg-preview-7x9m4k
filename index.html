@@ -26,6 +26,32 @@
       "postalCode": "80129",
       "addressCountry": "IT"
     },
+    "location": [
+      {
+        "@type": "Place",
+        "name": "Studio Napoli",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Guglielmo Sagrera 9",
+          "addressLocality": "Napoli",
+          "addressRegion": "NA",
+          "postalCode": "80129",
+          "addressCountry": "IT"
+        }
+      },
+      {
+        "@type": "Place",
+        "name": "Studio Saviano",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Carmine Sommese Chirurgo 9",
+          "addressLocality": "Saviano",
+          "addressRegion": "NA",
+          "postalCode": "80039",
+          "addressCountry": "IT"
+        }
+      }
+    ],
     "taxID": "11105791211",
     "priceRange": "$$",
     "sameAs": [
@@ -43,7 +69,7 @@
     <canvas id="stethoscopeCanvas" aria-hidden="true"></canvas>
     <div class="intro-3d__caption">
       <strong>Dott. Donatino Gravina</strong>
-      <span>Biologo Nutrizionista · Napoli</span>
+      <span>Analisi BIA · Biologo Nutrizionista</span>
     </div>
     <button type="button" class="intro-3d__skip" id="skipIntroBtn">Salta</button>
   </div>
@@ -156,7 +182,7 @@
             </a>
             <span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Via G. Sagrera 9, Napoli
+              Napoli e Saviano
             </span>
           </div>
         </div>
@@ -354,13 +380,42 @@
                 </div>
                 <h3>Nutrizione sportiva</h3>
                 <p>
-                  Piani calibrati su carichi di allenamento, tempistiche dei pasti e recupero muscolare. Utile tanto a chi pratica sport amatoriale con costanza quanto agli atleti agonisti.
+                  Piani calibrati su carichi di allenamento, tempistiche dei pasti e recupero muscolare. Utile tanto a chi pratica sport amatoriale con costanza quanto agli atleti agonisti — anche in contesti di padel e sport di racket.
                 </p>
               </div>
               <a class="percorso-link" href="#prenota" data-select-service="sportiva">
                 Prenota consulenza sportiva
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
               </a>
+            </div>
+          </article>
+
+          <!-- Padelness fiera -->
+          <article class="percorso-card percorso-card--half" id="padelness" data-reveal>
+            <div class="percorso-card__media">
+              <img src="assets/img/padelness-fiera.jpg" alt="Dott. Donatino Gravina a Padelness, fiera del padel — Spazio Salute" loading="lazy">
+            </div>
+            <div class="percorso-card__body">
+              <div>
+                <div class="percorso-card__top">
+                  <span class="percorso-tag">Evento · Fiera</span>
+                  <span class="percorso-num">+</span>
+                </div>
+                <h3>Padelness — Spazio Salute</h3>
+                <p>
+                  Presenza alla fiera Padelness (Napoli) con consulenze di nutrizione nello Spazio Salute. Non è un corso: è un evento fieristico dedicato al padel. Foto con branding di terzi a soli fini di contesto.
+                </p>
+              </div>
+              <div class="percorso-card__actions">
+                <a class="percorso-link" href="#attest-padelness" data-modal="attest-padelness">
+                  Guarda la foto
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+                <a class="percorso-link" href="https://www.padelness.it" target="_blank" rel="noopener noreferrer">
+                  Sito Padelness
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                </a>
+              </div>
             </div>
           </article>
         </div>
@@ -493,6 +548,33 @@
               <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-eubea.png" alt=""><div><strong>Eubea Scientific</strong><span>Nutrizione Clinica & Sport</span></div></div>
               <div class="cred-pill" aria-hidden="true"><img src="assets/img/cred-adi.png" alt=""><div><strong>ADI Campania</strong><span>Aggiornamento Regionale</span></div></div>
             </div>
+          </div>
+
+          <div class="attestati-block" id="attestati">
+            <div class="attestati-block__head">
+              <h3 class="attestati-block__title">Attestati consultabili</h3>
+              <p class="attestati-block__lead">Apri il documento solo se ti interessa: niente galleria invasiva in home.</p>
+            </div>
+            <ul class="attestati-list">
+              <li>
+                <button type="button" class="attestati-item" data-modal="attest-narrativa">
+                  <span class="attestati-item__label">
+                    <strong>Medicina Narrativa nella pratica del Nutrizionista</strong>
+                    <span>Professione Nutrizionista · Secondo Livello</span>
+                  </span>
+                  <span class="attestati-item__cta">Apri</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="attestati-item" data-modal="attest-zoe">
+                  <span class="attestati-item__label">
+                    <strong>ZOÈ · Modulo 4 — Assetto ormonale e vitamine</strong>
+                    <span>Referto Lab Experience · 14/11/2026</span>
+                  </span>
+                  <span class="attestati-item__cta">Apri</span>
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -776,7 +858,25 @@
         </div>
 
         <div class="blog-grid" id="blogGrid">
-          <article class="article-card" data-category="ricette" data-reveal>
+          <article class="article-card" data-category="nutrizione" data-reveal>
+            <div class="article-card__img">
+              <img src="assets/img/blog-intestino.jpg" alt="Gonfiore e colon irritabile: supporto nutrizionale" loading="lazy">
+            </div>
+            <div class="article-card__body">
+              <div class="article-meta">
+                <span class="article-meta__cat">Nutrizione</span>
+                <span>2 Dic 2026 · 6 min</span>
+              </div>
+              <h3>Gonfiore e colon irritabile: cosa può fare la nutrizione</h3>
+              <p>Come si lavora su pasti, fibre e tolleranze individuali quando il discomfort digestivo è il motivo principale della visita — senza sostituire il gastroenterologo.</p>
+              <a class="percorso-link" href="#blog-intestino" data-modal="blog-intestino">
+                Leggi l'articolo
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="article-card" data-category="ricette" data-reveal style="--delay:70ms">
             <div class="article-card__img">
               <img src="assets/img/blog-bowl.jpg" alt="Bowl proteico post-allenamento" loading="lazy">
             </div>
@@ -874,9 +974,9 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <span class="eyebrow">Contatti & Studio</span>
-          <h2 class="section-title">Dove ricevo a Napoli</h2>
+          <h2 class="section-title">Dove ricevo a Napoli e Saviano</h2>
           <p class="section-lead">
-            Lo studio si trova in Via Guglielmo Sagrera 9, Napoli. Si riceve esclusivamente su appuntamento.
+            Due sedi su appuntamento: Napoli (Via Guglielmo Sagrera 9) e Saviano (Via Carmine Sommese Chirurgo 9).
           </p>
         </div>
 
@@ -888,8 +988,17 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 </div>
                 <div>
-                  <strong>Studio</strong>
+                  <strong>Studio Napoli</strong>
                   <span>Via Guglielmo Sagrera, 9 — 80129 Napoli (NA)</span>
+                </div>
+              </li>
+              <li>
+                <div class="contact-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Studio Saviano</strong>
+                  <span>Via Carmine Sommese Chirurgo, 9 — 80039 Saviano (NA)</span>
                 </div>
               </li>
               <li>
@@ -942,7 +1051,7 @@
         <div class="footer-brand">
           <strong>Dott. Donatino Gravina</strong>
           <div>Biologo Nutrizionista · Ordine dei Biologi della Campania e del Molise N° AA_101973</div>
-          <div>P.IVA 11105791211 · Via Guglielmo Sagrera, 9 — Napoli</div>
+          <div>P.IVA 11105791211 · Napoli (Via G. Sagrera 9) · Saviano (Via C. Sommese Chirurgo 9)</div>
         </div>
 
         <div class="footer-links">
@@ -963,10 +1072,6 @@
     </div>
   </footer>
 
-  <nav class="version-switcher" aria-label="Scegli versione anteprima">
-    <a class="version-switcher__item is-active" href="./?skipIntro=1" aria-current="page">Versione 1</a>
-    <a class="version-switcher__item" href="v2.html?skipIntro=1">Versione 2</a>
-  </nav>
 
   <script src="app.js" defer></script>
   <script src="site-extras.js" defer></script>

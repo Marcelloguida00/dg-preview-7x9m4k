@@ -7,7 +7,7 @@ const skipBtn = document.getElementById('skipIntroBtn');
 const replayBtn = document.getElementById('replayIntroBtn');
 
 if (overlay && canvas) {
-  let renderer, scene, camera, stethGroup, pulseRing, rafId;
+  let renderer, scene, camera, biaGroup, scanPlane, electrodeGlow, rafId;
   let running = false;
   let startTime = 0;
   let pointerX = 0;
@@ -48,177 +48,178 @@ if (overlay && canvas) {
     return mat;
   }
 
-  function createStethoscope() {
+  /** Procedural BIA analyzer: body + LCD + hand electrodes + current pulse */
+  function createBiaAnalyzer() {
     const group = new THREE.Group();
 
-    const chromeMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0xe6ece8,
-      metalness: 0.92,
-      roughness: 0.16,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.12,
+    const shellMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0xf4f7f2,
+      metalness: 0.18,
+      roughness: 0.32,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.2,
     }));
 
-    const darkChromeMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0x2c4737,
-      metalness: 0.78,
-      roughness: 0.24,
+    const darkMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x1d3a28,
+      metalness: 0.45,
+      roughness: 0.28,
+      clearcoat: 0.35,
+    }));
+
+    const accentMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x608334,
+      metalness: 0.2,
+      roughness: 0.35,
       clearcoat: 0.4,
     }));
 
-    const tubingMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0x143e26,
-      metalness: 0.04,
-      roughness: 0.42,
-      clearcoat: 0.18,
-      clearcoatRoughness: 0.35,
-    }));
-
-    const oliveMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0x608334,
-      metalness: 0.05,
-      roughness: 0.38,
-      clearcoat: 0.2,
-    }));
-
-    const diaphragmMat = registerMat(new THREE.MeshPhysicalMaterial({
-      color: 0xf7feef,
-      metalness: 0.05,
-      roughness: 0.25,
+    const chromeMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0xd8e0d6,
+      metalness: 0.9,
+      roughness: 0.18,
       clearcoat: 0.5,
     }));
 
-    // 1. Acoustic flexible main tubing (graceful J/U curve from Y-junction down to chestpiece)
-    const mainTubeCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(0, 0.28, 0),
-      new THREE.Vector3(-0.04, -0.45, 0.06),
-      new THREE.Vector3(-0.34, -1.28, 0.12),
-      new THREE.Vector3(0.08, -1.78, 0.14),
-      new THREE.Vector3(0.72, -1.58, 0.1),
-      new THREE.Vector3(0.95, -0.96, 0.04),
-    ]);
-    const mainTube = new THREE.Mesh(
-      new THREE.TubeGeometry(mainTubeCurve, 72, 0.072, 20, false),
-      tubingMat
-    );
-    group.add(mainTube);
+    const screenMat = registerMat(new THREE.MeshPhysicalMaterial({
+      color: 0x0d2216,
+      metalness: 0.1,
+      roughness: 0.2,
+      emissive: 0x2f5a38,
+      emissiveIntensity: 0.55,
+    }));
 
-    // 2. Y-Junction collar
-    const yCollar = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.115, 0.095, 0.28, 28),
-      darkChromeMat
-    );
-    yCollar.position.set(0, 0.32, 0);
-    group.add(yCollar);
-
-    // 3. Left & Right upper tubing sleeves + stainless binaural arms
-    [-1, 1].forEach((side) => {
-      const lowerBranch = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(0, 0.38, 0),
-        new THREE.Vector3(side * 0.26, 0.66, 0.02),
-        new THREE.Vector3(side * 0.52, 0.94, 0.02),
-      ]);
-      group.add(
-        new THREE.Mesh(new THREE.TubeGeometry(lowerBranch, 28, 0.056, 16, false), tubingMat)
-      );
-
-      // Chrome connector ferrule
-      const ferrule = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.062, 0.062, 0.1, 20),
-        chromeMat
-      );
-      ferrule.position.set(side * 0.52, 0.94, 0.02);
-      ferrule.rotation.z = -side * 0.65;
-      group.add(ferrule);
-
-      // Brushed metal headset arm
-      const metalArm = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(side * 0.52, 0.94, 0.02),
-        new THREE.Vector3(side * 0.78, 1.38, 0.01),
-        new THREE.Vector3(side * 0.72, 1.88, -0.02),
-        new THREE.Vector3(side * 0.36, 2.02, -0.03),
-      ]);
-      group.add(
-        new THREE.Mesh(new THREE.TubeGeometry(metalArm, 40, 0.042, 18, false), chromeMat)
-      );
-
-      // Ergonomic olive ear tip
-      const earTip = new THREE.Mesh(new THREE.SphereGeometry(0.095, 24, 18), oliveMat);
-      earTip.scale.set(1.25, 0.85, 0.85);
-      earTip.position.set(side * 0.31, 2.01, -0.03);
-      earTip.rotation.z = side * 0.22;
-      group.add(earTip);
-    });
-
-    // Subtle tension spring bar between binaural arms
-    const springCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.32, 0.72, -0.01),
-      new THREE.Vector3(0, 0.86, -0.02),
-      new THREE.Vector3(0.32, 0.72, -0.01),
-    ]);
-    group.add(
-      new THREE.Mesh(new THREE.TubeGeometry(springCurve, 24, 0.02, 12, false), chromeMat)
-    );
-
-    // 4. Sculpted Dual-Head Chestpiece (testina + membrana)
-    const chestpiece = new THREE.Group();
-    chestpiece.position.set(1.04, -0.78, 0.06);
-    chestpiece.rotation.set(0.25, -0.35, -0.2);
-
-    // Stem connecting tube to chestpiece
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, 0.26, 24), chromeMat);
-    stem.position.set(-0.08, -0.22, -0.02);
-    stem.rotation.z = -0.35;
-    chestpiece.add(stem);
-
-    // Main cylindrical steel housing
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.38, 0.16, 48), chromeMat);
-    body.rotation.x = Math.PI / 2;
-    chestpiece.add(body);
-
-    // Non-chill outer sage/olive bezel ring
-    const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.042, 20, 48), oliveMat);
-    bezel.position.z = 0.072;
-    chestpiece.add(bezel);
-
-    // Inner diaphragm face
-    const diaphragm = new THREE.Mesh(new THREE.CylinderGeometry(0.385, 0.385, 0.02, 48), diaphragmMat);
-    diaphragm.rotation.x = Math.PI / 2;
-    diaphragm.position.z = 0.075;
-    chestpiece.add(diaphragm);
-
-    // Engraved concentric metallic ring on diaphragm
-    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.012, 14, 48), chromeMat);
-    innerRing.position.z = 0.088;
-    chestpiece.add(innerRing);
-
-    // Center accent dot
-    const centerDot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.022, 24), darkChromeMat);
-    centerDot.rotation.x = Math.PI / 2;
-    centerDot.position.z = 0.082;
-    chestpiece.add(centerDot);
-
-    // Rear pediatric bell
-    const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.12, 36), chromeMat);
-    bell.rotation.x = Math.PI / 2;
-    bell.position.z = -0.11;
-    chestpiece.add(bell);
-
-    // Acoustic pulse ring expanding from chestpiece
-    const pulseMat = new THREE.MeshBasicMaterial({
-      color: 0x608334,
+    const glowMat = registerMat(new THREE.MeshBasicMaterial({
+      color: 0xa8ca7e,
       transparent: true,
-      opacity: 0.45,
-      side: THREE.DoubleSide,
+      opacity: 0.55,
+    }));
+
+    // Main handheld analyzer body
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.92, 0.28), shellMat);
+    body.position.set(0, 0.15, 0);
+    group.add(body);
+
+    // Soft edge bevels (side rails)
+    [-0.78, 0.78].forEach((x) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.88, 0.3), accentMat);
+      rail.position.set(x, 0.15, 0);
+      group.add(rail);
     });
-    pulseRing = new THREE.Mesh(new THREE.RingGeometry(0.44, 0.48, 48), pulseMat);
-    pulseRing.position.z = 0.095;
-    chestpiece.add(pulseRing);
 
-    group.add(chestpiece);
+    // LCD screen
+    const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.52, 0.04), darkMat);
+    bezel.position.set(0, 0.28, 0.16);
+    group.add(bezel);
 
-    // Center the whole stethoscope cleanly above the caption
-    group.position.set(-0.14, 0.28, 0);
+    const screen = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.42, 0.03), screenMat);
+    screen.position.set(0, 0.28, 0.185);
+    group.add(screen);
+
+    // Scanning plane on LCD
+    scanPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.02, 0.035),
+      registerMat(new THREE.MeshBasicMaterial({
+        color: 0xc5e39a,
+        transparent: true,
+        opacity: 0.85,
+        side: THREE.DoubleSide,
+      }))
+    );
+    scanPlane.position.set(0, 0.38, 0.205);
+    group.add(scanPlane);
+
+    // Mini waveform bars on screen
+    for (let i = 0; i < 7; i += 1) {
+      const barH = 0.08 + (i % 3) * 0.05;
+      const bar = new THREE.Mesh(
+        new THREE.BoxGeometry(0.06, barH, 0.02),
+        registerMat(new THREE.MeshBasicMaterial({ color: 0x8fbf5a, transparent: true, opacity: 0.9 }))
+      );
+      bar.position.set(-0.36 + i * 0.12, 0.18 + barH * 0.35, 0.205);
+      group.add(bar);
+    }
+
+    // Control dial + status LED
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.05, 28), chromeMat);
+    dial.rotation.x = Math.PI / 2;
+    dial.position.set(-0.48, -0.18, 0.17);
+    group.add(dial);
+
+    const led = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), glowMat);
+    led.position.set(0.52, -0.18, 0.18);
+    group.add(led);
+    electrodeGlow = led;
+
+    // Hand electrode grips (left / right)
+    [-1, 1].forEach((side) => {
+      const grip = new THREE.Group();
+      const handle = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.09, 0.1, 0.72, 24),
+        darkMat
+      );
+      handle.rotation.z = Math.PI / 2;
+      grip.add(handle);
+
+      const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.06, 24), chromeMat);
+      pad.rotation.z = Math.PI / 2;
+      pad.position.x = side * 0.28;
+      grip.add(pad);
+
+      const contact = new THREE.Mesh(
+        new THREE.TorusGeometry(0.11, 0.018, 12, 28),
+        glowMat.clone()
+      );
+      fadeMaterials.push(contact.material);
+      contact.rotation.y = Math.PI / 2;
+      contact.position.x = side * 0.28;
+      grip.add(contact);
+
+      grip.position.set(side * 1.22, 0.12, 0.02);
+      grip.rotation.z = side * 0.08;
+      group.add(grip);
+
+      // Cable from body to grip
+      const cable = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.72, -0.22, 0.05),
+        new THREE.Vector3(side * 0.92, -0.42, 0.08),
+        new THREE.Vector3(side * 1.08, -0.18, 0.04),
+        new THREE.Vector3(side * 1.18, 0.05, 0.02),
+      ]);
+      group.add(
+        new THREE.Mesh(
+          new THREE.TubeGeometry(cable, 40, 0.022, 10, false),
+          accentMat
+        )
+      );
+    });
+
+    // Footplate / base electrode strip (composition cue)
+    const base = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.08, 0.7), shellMat);
+    base.position.set(0, -0.78, 0.05);
+    group.add(base);
+
+    const basePadL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.03, 0.42), chromeMat);
+    basePadL.position.set(-0.42, -0.72, 0.05);
+    group.add(basePadL);
+    const basePadR = basePadL.clone();
+    basePadR.position.x = 0.42;
+    group.add(basePadR);
+
+    // Soft current arc between hand electrodes
+    const arc = new THREE.Mesh(
+      new THREE.TorusGeometry(1.15, 0.012, 10, 64, Math.PI * 0.85),
+      registerMat(new THREE.MeshBasicMaterial({
+        color: 0xa8ca7e,
+        transparent: true,
+        opacity: 0.35,
+      }))
+    );
+    arc.rotation.x = Math.PI / 2.4;
+    arc.position.set(0, 0.35, 0.2);
+    group.add(arc);
+
+    group.position.set(0, 0.35, 0);
     return group;
   }
 
@@ -231,27 +232,27 @@ if (overlay && canvas) {
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.12;
 
     scene = new THREE.Scene();
     scene.environment = buildStudioEnv(renderer);
 
     camera = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
-    camera.position.set(0, 0.1, 7.9);
+    camera.position.set(0, 0.15, 7.2);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
     keyLight.position.set(4, 6, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xa8ca7e, 1.5);
+    const rimLight = new THREE.DirectionalLight(0xa8ca7e, 1.4);
     rimLight.position.set(-5, 2, -3);
     scene.add(rimLight);
 
-    const fillLight = new THREE.AmbientLight(0xf7feef, 0.7);
+    const fillLight = new THREE.AmbientLight(0xf7feef, 0.72);
     scene.add(fillLight);
 
-    stethGroup = createStethoscope();
-    scene.add(stethGroup);
+    biaGroup = createBiaAnalyzer();
+    scene.add(biaGroup);
 
     handleResize();
     window.addEventListener('resize', handleResize);
@@ -295,7 +296,7 @@ if (overlay && canvas) {
     if (replayBtn) replayBtn.classList.remove('is-visible');
 
     fadeMaterials.forEach((m) => { m.opacity = 1; });
-    stethGroup.scale.setScalar(0.9);
+    biaGroup.scale.setScalar(0.9);
     handleResize();
 
     running = true;
@@ -309,36 +310,39 @@ if (overlay && canvas) {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / DURATION);
 
-      // Entry scale easing (0..700ms)
       const enterP = Math.min(1, elapsed / 750);
       const enterEase = 1 - Math.pow(1 - enterP, 3);
 
-      // Gentle floating 3D rotation + subtle mouse parallax
-      const floatY = Math.sin(elapsed * 0.0022) * 0.08;
-      stethGroup.rotation.y = -0.55 + enterEase * 0.55 + elapsed * 0.00038 + pointerX * 0.16;
-      stethGroup.rotation.x = 0.12 + Math.sin(elapsed * 0.0014) * 0.06 + pointerY * 0.1;
-      stethGroup.rotation.z = -0.06 + Math.cos(elapsed * 0.0016) * 0.03;
+      const floatY = Math.sin(elapsed * 0.0022) * 0.06;
+      biaGroup.rotation.y = -0.45 + enterEase * 0.45 + elapsed * 0.00032 + pointerX * 0.14;
+      biaGroup.rotation.x = 0.1 + Math.sin(elapsed * 0.0014) * 0.05 + pointerY * 0.08;
+      biaGroup.rotation.z = -0.04 + Math.cos(elapsed * 0.0016) * 0.025;
 
-      // Acoustic pulse ring wave
-      if (pulseRing) {
-        const pulseCycle = (elapsed % 1400) / 1400;
-        const pScale = 1 + pulseCycle * 0.85;
-        pulseRing.scale.set(pScale, pScale, 1);
-        pulseRing.material.opacity = (1 - pulseCycle) * 0.45 * (elapsed > FADE_START ? Math.max(0, 1 - (elapsed - FADE_START) / 900) : 1);
+      // LCD scan line
+      if (scanPlane) {
+        const scanCycle = (elapsed % 1100) / 1100;
+        scanPlane.position.y = 0.42 - scanCycle * 0.28;
+        scanPlane.material.opacity = 0.35 + (1 - Math.abs(scanCycle - 0.5) * 2) * 0.5;
       }
 
-      // Smooth fade-out & lift phase
+      // Electrode LED pulse (current flow cue)
+      if (electrodeGlow) {
+        const pulse = 0.45 + Math.sin(elapsed * 0.01) * 0.35;
+        electrodeGlow.material.opacity = pulse;
+        electrodeGlow.scale.setScalar(0.9 + pulse * 0.35);
+      }
+
       if (elapsed >= FADE_START) {
         overlay.classList.add('is-fading');
         const fadeP = Math.min(1, (elapsed - FADE_START) / (DURATION - FADE_START));
         const fadeEase = fadeP * fadeP * (3 - 2 * fadeP);
         const alpha = Math.max(0, 1 - fadeEase);
         fadeMaterials.forEach((m) => { m.opacity = alpha; });
-        stethGroup.position.y = 0.28 + floatY + fadeEase * 0.55;
-        stethGroup.scale.setScalar(1 + fadeEase * 0.14);
+        biaGroup.position.y = 0.35 + floatY + fadeEase * 0.5;
+        biaGroup.scale.setScalar(1 + fadeEase * 0.12);
       } else {
-        stethGroup.position.y = 0.28 + floatY;
-        stethGroup.scale.setScalar(0.84 + enterEase * 0.16);
+        biaGroup.position.y = 0.35 + floatY;
+        biaGroup.scale.setScalar(0.84 + enterEase * 0.16);
       }
 
       renderer.render(scene, camera);

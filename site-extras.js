@@ -140,7 +140,7 @@
         address: 'Via Guglielmo Sagrera, 9 — 80129 Napoli',
         mapH3: 'Via Guglielmo Sagrera, 9 — 80129 Napoli',
         mapQuery: 'Via+Guglielmo+Sagrera+9,+Napoli',
-        mapTitle: 'Mappa Google: Studio Napoli, Via Guglielmo Sagrera 9'
+        mapTitle: 'Mappa Google: Studio MET, Via Guglielmo Sagrera 9'
       };
     }
     return {
@@ -449,7 +449,7 @@
       btn.setAttribute('aria-checked', on ? 'true' : 'false');
       btn.tabIndex = on ? 0 : -1;
       const base =
-        btn.getAttribute('data-sede') === 'napoli' ? 'Studio Napoli' : 'Studio Saviano';
+        btn.getAttribute('data-sede') === 'napoli' ? 'Studio MET' : 'Studio Le Radici';
       btn.setAttribute('aria-label', on ? base + ', selezionato' : base);
     });
     syncSedeUi(opt);

@@ -276,6 +276,7 @@ if (overlay && canvas) {
     running = false;
     if (rafId) cancelAnimationFrame(rafId);
     overlay.classList.add('is-done');
+    overlay.hidden = true;
     overlay.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('intro-active');
     if (replayBtn) replayBtn.classList.add('is-visible');
@@ -287,6 +288,7 @@ if (overlay && canvas) {
       return;
     }
 
+    overlay.hidden = false;
     overlay.classList.remove('is-done', 'is-fading');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('intro-active');
@@ -355,7 +357,8 @@ if (overlay && canvas) {
   if (replayBtn) replayBtn.addEventListener('click', startIntro);
 
   const skipRequested = new URLSearchParams(window.location.search).get('skipIntro') === '1';
-  if (skipRequested) {
+  const v3DefaultOff = document.body.classList.contains('page-v3');
+  if (skipRequested || v3DefaultOff || overlay.classList.contains('is-done')) {
     finishIntro();
   } else {
     startIntro();

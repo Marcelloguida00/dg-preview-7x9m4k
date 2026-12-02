@@ -64,12 +64,12 @@
   </script>
 </head>
 <body>
-  <!-- 3D Stethoscope Intro Overlay -->
+  <!-- 3D Green apple Intro Overlay -->
   <div class="intro-3d" id="intro3d" role="region" aria-label="Animazione introduttiva">
     <canvas id="stethoscopeCanvas" aria-hidden="true"></canvas>
     <div class="intro-3d__caption">
       <strong>Dott. Donatino Gravina</strong>
-      <span>Analisi BIA · Biologo Nutrizionista</span>
+      <span>Nutrizione · Biologo Nutrizionista</span>
     </div>
     <button type="button" class="intro-3d__skip" id="skipIntroBtn">Salta</button>
   </div>
@@ -162,7 +162,7 @@
           </p>
 
           <div class="hero__cta" data-reveal style="--delay:220ms">
-            <a class="btn btn--miodottore" href="#prenota">
+            <a class="btn btn--primary" href="#prenota">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
               Prenota la visita online
             </a>
@@ -208,7 +208,7 @@
             </div>
             <div>
               <strong>Prenotazione immediata</strong>
-              <span>Agenda attiva su MioDottore</span>
+              <span>Agenda Google sul sito</span>
             </div>
           </div>
         </div>
@@ -553,25 +553,62 @@
           <div class="attestati-block" id="attestati">
             <div class="attestati-block__head">
               <h3 class="attestati-block__title">Attestati consultabili</h3>
-              <p class="attestati-block__lead">Apri il documento solo se ti interessa: niente galleria invasiva in home.</p>
+              <p class="attestati-block__lead">Consulta il documento solo se ti interessa: niente galleria invasiva in home.</p>
             </div>
-            <ul class="attestati-list">
+            <ul class="attestati-list" role="list">
               <li>
-                <button type="button" class="attestati-item" data-modal="attest-narrativa">
-                  <span class="attestati-item__label">
-                    <strong>Medicina Narrativa nella pratica del Nutrizionista</strong>
-                    <span>Professione Nutrizionista · Secondo Livello</span>
+                <button
+                  type="button"
+                  class="attestati-row"
+                  data-modal="attest-narrativa"
+                  aria-haspopup="dialog"
+                  aria-label="Consulta attestato: Medicina Narrativa nella pratica del Nutrizionista"
+                >
+                  <span class="attestati-row__text">
+                    <span class="attestati-row__title">Medicina Narrativa nella pratica del Nutrizionista</span>
+                    <span class="attestati-row__meta">Professione Nutrizionista · Secondo Livello</span>
                   </span>
-                  <span class="attestati-item__cta">Apri</span>
+                  <span class="attestati-row__cta" aria-hidden="true">
+                    Consulta
+                    <svg class="attestati-row__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </span>
                 </button>
               </li>
               <li>
-                <button type="button" class="attestati-item" data-modal="attest-zoe">
-                  <span class="attestati-item__label">
-                    <strong>ZOÈ · Modulo 4 — Assetto ormonale e vitamine</strong>
-                    <span>Referto Lab Experience · 14/11/2026</span>
+                <button
+                  type="button"
+                  class="attestati-row"
+                  data-modal="corso-dic-2026"
+                  aria-haspopup="dialog"
+                  aria-label="Anteprima corso (Coming soon): corso 11–12 dicembre 2026"
+                >
+                  <span class="attestati-row__text">
+                    <span class="attestati-row__title">Corso in programma — 11–12 dicembre 2026</span>
+                    <span class="attestati-row__meta">Relatrici Dott.ssa Cristiana Di Giacomo e Dott.ssa Patrizia Zuliani</span>
                   </span>
-                  <span class="attestati-item__cta">Apri</span>
+                  <span class="attestati-row__cta attestati-row__cta--soon" aria-hidden="true">Coming soon</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="attestati-row"
+                  data-modal="attest-zoe"
+                  aria-haspopup="dialog"
+                  aria-label="Consulta attestato: ZOÈ · Modulo 4 — Assetto ormonale e vitamine"
+                >
+                  <span class="attestati-row__text">
+                    <span class="attestati-row__title">ZOÈ · Modulo 4 — Assetto ormonale e vitamine</span>
+                    <span class="attestati-row__meta">Referto Lab Experience · 14/11/2026</span>
+                  </span>
+                  <span class="attestati-row__cta" aria-hidden="true">
+                    Consulta
+                    <svg class="attestati-row__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                  </span>
                 </button>
               </li>
             </ul>
@@ -632,97 +669,76 @@
       </div>
     </section>
 
-    <!-- Prenotazione Visita (Solo MioDottore) -->
+    <!-- Prenotazione Visita (Google Calendar embed + scheda MioDottore) -->
     <section class="section booking-section" id="prenota">
       <div class="container">
         <div class="section-head section-head--center" data-reveal>
-          <span class="eyebrow">Prenotazione Online · MioDottore</span>
+          <span class="eyebrow">Prenotazione Online · Google Calendar</span>
           <h2 class="section-title">Prenota la tua visita a Napoli</h2>
           <p class="section-lead">
-            Consulta le disponibilità aggiornate sul mio profilo ufficiale MioDottore e fissa la visita in pochi secondi. Se preferisci chiarire un dubbio prima di prenotare, puoi scrivermi direttamente su WhatsApp.
+            Scegli data e ora nell’agenda Google qui sotto. Su MioDottore resta la scheda profilo (senza prenotazione da lì). Per un dubbio prima della visita, WhatsApp.
           </p>
         </div>
 
         <div class="booking-panel is-active" data-reveal>
-          <div class="md-grid">
-            <div>
+          <div class="gcal-layout">
+            <div
+              class="gcal-box"
+              id="gcalBox"
+              data-gcal-src=""
+              data-sede="napoli"
+            >
+              <div class="gcal-placeholder" id="gcalPlaceholder">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+                <h3 id="gcalPlaceholderTitle">Agenda Google Calendar</h3>
+                <p id="gcalPlaceholderCopy">Per tutelare la privacy, l’agenda di prenotazione Google si carica solo su tua richiesta. Verranno impostati cookie di Google.</p>
+                <button type="button" class="btn btn--primary" id="loadGcalBtn">Mostra agenda prenotazioni</button>
+                <p class="gcal-placeholder__note" id="gcalConfigNote" hidden>
+                  Manca il link Appointment Schedule: incollalo in <code>data-gcal-src</code> su <code>#gcalBox</code>.
+                </p>
+              </div>
+            </div>
+
+            <aside class="gcal-aside">
               <div class="md-profile">
                 <img src="assets/img/avatar.webp" alt="Dott. Donatino Gravina">
                 <div>
                   <h3>Dott. Donatino Gravina</h3>
-                  <p>Biologo Nutrizionista · Via Guglielmo Sagrera, 9 — Napoli</p>
+                  <p>Biologo Nutrizionista · Napoli e Saviano</p>
                 </div>
               </div>
-              <p style="color:var(--ink-500); margin:0;">
-                La prenotazione tramite il profilo ufficiale su <strong>MioDottore</strong> consente di vedere le disponibilità aggiornate in tempo reale, ricevere i promemoria SMS/email automatici e gestire eventuali spostamenti in autonomia.
-              </p>
 
               <ul class="md-benefits">
                 <li>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-                  Disponibilità aggiornate in tempo reale, 24 ore su 24
+                  Prenotazione diretta nell’agenda Google sul sito
                 </li>
                 <li>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-                  Conferma della prenotazione e promemoria automatico prima della visita
+                  Prima visita ~60 min · controllo ~30 min
                 </li>
                 <li>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-                  Profilo sanitario verificato e tutelato lato privacy GDPR
+                  Scheda profilo sempre su MioDottore (solo consultazione)
                 </li>
               </ul>
 
               <div class="md-actions">
-                <a class="btn btn--miodottore" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">
-                  Prenota ora su MioDottore
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                </a>
                 <a class="btn btn--whatsapp" href="https://wa.me/393357204529?text=Buongiorno%20Dott.%20Gravina%2C%20vorrei%20informazioni%20per%20prenotare%20una%20visita." target="_blank" rel="noopener noreferrer">
                   Scrivi su WhatsApp
                 </a>
+                <a class="btn btn--miodottore btn--ghost-md" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">
+                  Scheda su MioDottore
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+                </a>
               </div>
-            </div>
-
-            <div class="md-widget-card">
-              <div class="md-widget-card__head">
-                <span class="md-brand-badge">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  MioDottore · Agenda Ufficiale
-                </span>
-                <span style="font-size:0.78rem; color:var(--ink-400);">Studio Napoli</span>
-              </div>
-
-              <div class="md-services">
-                <div class="md-service-row">
-                  <div>
-                    <strong>Prima visita nutrizionale</strong><br>
-                    <span>Anamnesi, BIA, Handgrip test e metodo MRS</span>
-                  </div>
-                  <span>~60 min</span>
-                </div>
-                <div class="md-service-row">
-                  <div>
-                    <strong>Visita di controllo</strong><br>
-                    <span>Verifica composizione corporea, volumi MRS e aggiornamento</span>
-                  </div>
-                  <span>~30 min</span>
-                </div>
-                <div class="md-service-row">
-                  <div>
-                    <strong>Consulenza nutrizione sportiva</strong><br>
-                    <span>Piano su carichi di allenamento e recupero</span>
-                  </div>
-                  <span>~60 min</span>
-                </div>
-              </div>
-
-              <a class="btn btn--primary" style="width:100%" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">
-                Scegli data e ora su MioDottore
-              </a>
-              <p style="font-size:0.78rem; color:var(--ink-400); text-align:center; margin:0.75rem 0 0;">
+              <p class="gcal-aside__fine">
                 Via Guglielmo Sagrera, 9 — Napoli · Si riceve su appuntamento
               </p>
-            </div>
+            </aside>
           </div>
         </div>
       </div>
@@ -832,7 +848,7 @@
             </button>
             <div class="faq-answer">
               <div class="faq-answer__inner">
-                <p>Le tariffe non sono pubblicate in pagina: le trovi aggiornate su MioDottore al momento della prenotazione, oppure chiedile su WhatsApp. La prima visita dura circa 60 minuti; i controlli circa 30. Per le visite online, chiedi disponibilità al momento della prenotazione. Di solito rispondo entro 1–2 giorni lavorativi.</p>
+                <p>Le tariffe non sono pubblicate in pagina: chiedile su WhatsApp o in agenda al momento della prenotazione. La scheda profilo resta consultabile su MioDottore. La prima visita dura circa 60 minuti; i controlli circa 30. Per le visite online, chiedi disponibilità al momento della prenotazione. Di solito rispondo entro 1–2 giorni lavorativi.</p>
               </div>
             </div>
           </div>
@@ -976,31 +992,63 @@
           <span class="eyebrow">Contatti & Studio</span>
           <h2 class="section-title">Dove ricevo a Napoli e Saviano</h2>
           <p class="section-lead">
-            Due sedi su appuntamento: Napoli (Via Guglielmo Sagrera 9) e Saviano (Via Carmine Sommese Chirurgo 9).
+            Due sedi su appuntamento: Napoli (Via Guglielmo Sagrera, 9) e Saviano (Via Carmine Sommese Chirurgo, 9).
           </p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-card" data-reveal>
+            <div
+              class="sede-selector"
+              role="radiogroup"
+              aria-label="Scegli la sede da mostrare sulla mappa"
+              data-sede-active="napoli"
+              id="sedeSelector"
+            >
+              <p class="sede-selector__label" id="sede-selector-label">Sede</p>
+
+              <div class="sede-selector__options">
+                <button
+                  type="button"
+                  class="sede-option is-active"
+                  role="radio"
+                  aria-checked="true"
+                  aria-label="Studio Napoli, selezionato"
+                  data-sede="napoli"
+                  data-address="Via Guglielmo Sagrera, 9 — 80129 Napoli"
+                  data-map-query="Via+Guglielmo+Sagrera+9,+Napoli"
+                  data-map-title="Mappa Google: Studio Napoli, Via Guglielmo Sagrera 9"
+                  data-map-h3="Via Guglielmo Sagrera, 9 — 80129 Napoli"
+                  id="sede-opt-napoli"
+                >
+                  <span class="sede-option__city">Studio Napoli</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="sede-option"
+                  role="radio"
+                  aria-checked="false"
+                  aria-label="Studio Saviano"
+                  data-sede="saviano"
+                  data-address="Via Carmine Sommese Chirurgo, 9 — 80039 Saviano (NA)"
+                  data-map-query="Via+Carmine+Sommese+Chirurgo+9,+Saviano"
+                  data-map-title="Mappa Google: Studio Saviano, Via Carmine Sommese Chirurgo 9"
+                  data-map-h3="Via Carmine Sommese Chirurgo, 9 — 80039 Saviano (NA)"
+                  id="sede-opt-saviano"
+                  tabindex="-1"
+                >
+                  <span class="sede-option__city">Studio Saviano</span>
+                </button>
+              </div>
+
+              <p class="sede-selector__address" id="sedeActiveAddress" aria-live="polite">
+                <span class="sede-selector__address-label">Indirizzo</span>
+                <span class="sede-selector__address-value">Via Guglielmo Sagrera, 9 — 80129 Napoli</span>
+              </p>
+            </div>
+
             <ul class="contact-list">
-              <li>
-                <div class="contact-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <div>
-                  <strong>Studio Napoli</strong>
-                  <span>Via Guglielmo Sagrera, 9 — 80129 Napoli (NA)</span>
-                </div>
-              </li>
-              <li>
-                <div class="contact-icon">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                </div>
-                <div>
-                  <strong>Studio Saviano</strong>
-                  <span>Via Carmine Sommese Chirurgo, 9 — 80039 Saviano (NA)</span>
-                </div>
-              </li>
               <li>
                 <div class="contact-icon">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -1022,7 +1070,7 @@
             </ul>
 
             <div class="md-actions">
-              <a class="btn btn--miodottore btn--sm" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">MioDottore</a>
+              <a class="btn btn--miodottore btn--sm" href="https://www.miodottore.it/profilo/donatino-gravina" target="_blank" rel="noopener noreferrer">Scheda MioDottore</a>
               <a class="btn btn--primary btn--sm" href="https://myrealsize.it/trova-un-nutrizionista/donatino-gravina" target="_blank" rel="noopener noreferrer">Scheda MRS</a>
               <a class="btn btn--whatsapp btn--sm" href="https://wa.me/393357204529?text=Buongiorno%20Dott.%20Gravina%2C%20vorrei%20informazioni%20per%20prenotare%20una%20visita." target="_blank" rel="noopener noreferrer">WhatsApp</a>
               <a class="btn btn--ghost btn--sm" href="https://www.instagram.com/dott.donatinogravina" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -1030,14 +1078,14 @@
             </div>
           </div>
 
-          <div class="map-box" id="mapBox" data-reveal style="--delay:100ms">
+          <div class="map-box" id="mapBox" data-reveal data-sede="napoli" style="--delay:100ms">
             <div class="map-placeholder" id="mapPlaceholder">
-              <div class="contact-icon" style="margin-inline:auto">
+              <div class="contact-icon" style="margin-inline:auto" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
-              <h3>Via Guglielmo Sagrera, 9 — Napoli</h3>
-              <p>Per tutelare la tua privacy la mappa di Google Maps viene caricata solo su tua richiesta (verranno caricati cookie di Google).</p>
-              <button type="button" class="btn btn--primary btn--sm" id="loadMapBtn">Carica mappa interattiva</button>
+              <h3 id="mapPlaceholderTitle">Via Guglielmo Sagrera, 9 — 80129 Napoli</h3>
+              <p id="mapPlaceholderCopy">Per tutelare la tua privacy, la mappa di Google Maps si carica solo su tua richiesta. Verranno impostati cookie di Google.</p>
+              <button type="button" class="btn btn--primary btn--sm" id="loadMapBtn">Mostra mappa</button>
             </div>
           </div>
         </div>
@@ -1045,29 +1093,63 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-top">
+  <footer class="site-footer" aria-label="Pie di pagina">
+    <div class="container footer-shell">
+      <div class="footer-mark" aria-hidden="true">DG</div>
+
+      <div class="footer-grid">
         <div class="footer-brand">
-          <strong>Dott. Donatino Gravina</strong>
-          <div>Biologo Nutrizionista · Ordine dei Biologi della Campania e del Molise N° AA_101973</div>
-          <div>P.IVA 11105791211 · Napoli (Via G. Sagrera 9) · Saviano (Via C. Sommese Chirurgo 9)</div>
+          <p class="footer-kicker">Biologo nutrizionista</p>
+          <p class="footer-name">Dott. Donatino Gravina</p>
+          <p class="footer-meta">Ordine dei Biologi della Campania e del Molise · N° AA_101973</p>
+          <p class="footer-meta">P.IVA 11105791211</p>
+          <a class="footer-cta" href="#prenota">
+            Prenota la visita
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
         </div>
 
-        <div class="footer-links">
+        <div class="footer-studios" aria-label="Sedi">
+          <p class="footer-col-label">Due sedi</p>
+          <a class="footer-studio" href="#contatti">
+            <span class="footer-studio__idx">01</span>
+            <span class="footer-studio__body">
+              <strong>Studio Napoli</strong>
+              <span>Via Guglielmo Sagrera 9 · 80129</span>
+            </span>
+          </a>
+          <a class="footer-studio" href="#contatti">
+            <span class="footer-studio__idx">02</span>
+            <span class="footer-studio__body">
+              <strong>Studio Saviano</strong>
+              <span>Via Carmine Sommese Chirurgo 9 · 80039</span>
+            </span>
+          </a>
+        </div>
+
+        <nav class="footer-nav" aria-label="Collegamenti pie di pagina">
+          <p class="footer-col-label">Esplora</p>
+          <a href="#percorso-intestino">Intestino</a>
           <a href="#percorsi">Percorsi</a>
-          <a href="#chisono">Chi Sono</a>
-          <a href="#metodo">Il Metodo</a>
-          <a href="#prenota">Prenota</a>
-          <a href="#privacy" data-modal="privacy">Privacy Policy</a>
-          <a href="#termini" data-modal="terms">Termini e Condizioni</a>
-          <a href="#cookie" data-modal="cookie-prefs">Preferenze Cookie</a>
+          <a href="#chisono">Chi sono</a>
+          <a href="#metodo">Il metodo</a>
+          <a href="#attestati">Attestati</a>
+          <a href="#blog">Blog</a>
+        </nav>
+
+        <div class="footer-legal-col">
+          <p class="footer-col-label">Legale</p>
+          <a href="#privacy" data-modal="privacy">Privacy</a>
+          <a href="#termini" data-modal="terms">Termini</a>
+          <a href="#cookie" data-modal="cookie-prefs">Cookie</a>
+          <a href="https://www.instagram.com/dott.donatinogravina" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.linkedin.com/in/donatino-gravina-71372632/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 Dott. Donatino Gravina — Tutti i diritti riservati.</span>
-        <span>Le informazioni sul sito hanno scopo divulgativo e non sostituiscono il parere medico.</span>
+        <span>© 2026 Dott. Donatino Gravina. Tutti i diritti riservati.</span>
+        <span>Contenuti divulgativi: non sostituiscono il parere medico.</span>
       </div>
     </div>
   </footer>

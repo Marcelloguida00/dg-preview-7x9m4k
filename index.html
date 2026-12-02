@@ -80,14 +80,6 @@
     Intro 3D
   </button>
 
-  <!-- Custom Interactive Cursor (Desktop) -->
-  <div class="custom-cursor" id="customCursor" aria-hidden="true">
-    <div class="custom-cursor__ring" id="cursorRing">
-      <span class="custom-cursor__label" id="cursorLabel"></span>
-    </div>
-    <div class="custom-cursor__dot" id="cursorDot"></div>
-  </div>
-
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgress"></div>
   </div>
@@ -215,25 +207,46 @@
       </div>
     </section>
 
-    <!-- Stats Strip -->
+    <!-- Stats Strip (marquee continuo) -->
     <section class="stats-strip" aria-label="Dati principali dello studio">
-      <div class="container stats-grid">
-        <div class="stat-item" data-reveal>
-          <div class="stat-item__value">LG</div>
-          <div class="stat-item__label">Indicazioni basate su linee guida e letteratura aggiornata</div>
+      <div class="stats-marquee" aria-hidden="true">
+        <div class="stats-marquee__track">
+          <div class="stat-item">
+            <div class="stat-item__value">LG</div>
+            <div class="stat-item__label">Indicazioni basate su linee guida e letteratura aggiornata</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">BIA</div>
+            <div class="stat-item__label">Valutazione della composizione corporea e Handgrip</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">5</div>
+            <div class="stat-item__label">Fasi cliniche dall'ascolto ai controlli</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">1:1</div>
+            <div class="stat-item__label">Rapporto diretto con il nutrizionista</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">LG</div>
+            <div class="stat-item__label">Indicazioni basate su linee guida e letteratura aggiornata</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">BIA</div>
+            <div class="stat-item__label">Valutazione della composizione corporea e Handgrip</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">5</div>
+            <div class="stat-item__label">Fasi cliniche dall'ascolto ai controlli</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-item__value">1:1</div>
+            <div class="stat-item__label">Rapporto diretto con il nutrizionista</div>
+          </div>
         </div>
-        <div class="stat-item" data-reveal style="--delay:80ms">
-          <div class="stat-item__value">BIA</div>
-          <div class="stat-item__label">Valutazione della composizione corporea e Handgrip</div>
-        </div>
-        <div class="stat-item" data-reveal style="--delay:160ms">
-          <div class="stat-item__value"><span data-counter="5">5</span></div>
-          <div class="stat-item__label">Fasi cliniche dall'ascolto ai controlli</div>
-        </div>
-        <div class="stat-item" data-reveal style="--delay:240ms">
-          <div class="stat-item__value">1:1</div>
-          <div class="stat-item__label">Rapporto diretto con il nutrizionista</div>
-        </div>
+      </div>
+      <div class="sr-only">
+        LG: indicazioni basate su linee guida. BIA: composizione corporea e Handgrip. 5 fasi cliniche. Rapporto 1:1 con il nutrizionista.
       </div>
     </section>
 
@@ -467,23 +480,21 @@
             </div>
           </div>
 
-          <div class="mrs-visual" aria-hidden="true">
-            <div class="mrs-rings">
-              <span class="mrs-ring mrs-ring--1"></span>
-              <span class="mrs-ring mrs-ring--2"></span>
-              <span class="mrs-ring mrs-ring--3"></span>
-              <span class="mrs-ring mrs-ring--4"></span>
-              <div class="mrs-core">
-                <img src="assets/img/mrs-logo.svg" alt="">
-                <strong>MRS</strong>
-                <span>My Real Size</span>
-              </div>
-            </div>
+          <div class="mrs-visual">
+            <figure class="mrs-photo">
+              <img
+                src="assets/img/mrs-fiera.jpg"
+                alt="Dott. Donatino Gravina allo stand MRS — My Real Size"
+                loading="lazy"
+                width="720"
+                height="960"
+              >
+            </figure>
             <div class="mrs-tag-card">
               <span class="mrs-tag-card__dot"></span>
               <div>
                 <strong>Dott. Donatino Gravina</strong>
-                <span>Metodo MRS · Napoli</span>
+                <span>Metodo MRS · My Real Size</span>
               </div>
             </div>
           </div>
